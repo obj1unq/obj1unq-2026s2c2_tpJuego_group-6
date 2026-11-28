@@ -101,6 +101,11 @@ describe "estados del ElPreso" {
      assert.equals(inicio, elPreso.estado())
     }
 
+    test "el estado es el tutorial de teclas" {
+        elPreso.avanzarEstado()
+        assert.equals(tutorialTeclas, elPreso.estado())
+    }
+
     test "el estado paso a seleccion de avatares" {
         elPreso.avanzarEstado()
         elPreso.avanzarEstado()
@@ -124,6 +129,25 @@ describe "estados del ElPreso" {
 
         elPreso.presionarAbajo()
         assert.equals(3, elPreso.cantidadJugadoresSeleccionada())
+    }
+
+    test "el limite de puntos es de 100 y 150 y vuelve a 100 y 50" {
+        elPreso.avanzarEstado()
+        elPreso.avanzarEstado()
+        elPreso.avanzarEstado()
+        elPreso.avanzarEstado()
+        elPreso.avanzarEstado()
+        elPreso.moverAsiguientePuntaje()
+        assert.equals(100, elPreso.puntajeLimiteSeleccionado())
+
+        elPreso.moverAsiguientePuntaje()
+        assert.equals(150, elPreso.puntajeLimiteSeleccionado())
+
+        elPreso.moverAnteriorPuntaje()
+        assert.equals(100, elPreso.puntajeLimiteSeleccionado())
+
+        elPreso.moverAnteriorPuntaje()
+        assert.equals(50, elPreso.puntajeLimiteSeleccionado())
     }
 }
 
@@ -207,4 +231,35 @@ describe "tablero cuando no hay jugadas rstantes" {
     assert.equals(1, tablero.celdasRestantes())
     assert.that(tablero.yaNoHayJugadas())
   }
+}
+
+describe "crear jugadores" {
+    method initialize() {
+        elPreso.iniciarSeleccionAvatar()
+        elPreso.confirmarAvatar()
+        elPreso.confirmarAvatar()
+    }
+    
+    test "hay dos jugadores creados" {
+        elPreso.crearJugadores()
+        assert.equals(2, elPreso.jugadores().size())
+        assert.equals(2, elPreso.tableros().size())
+    }
+
+    test "hay 3 jugadores creados con su tableros " {
+        elPreso.cantidadJugadoresSeleccionada(3)
+        elPreso.confirmarAvatar()
+        elPreso.crearJugadores()
+        assert.equals(3, elPreso.jugadores().size())
+        assert.equals(3, elPreso.tableros().size())
+    }
+
+    test "hay 4 jugadores creados con su tableros" {
+        elPreso.cantidadJugadoresSeleccionada(4)
+        elPreso.confirmarAvatar()
+        elPreso.confirmarAvatar()
+        elPreso.crearJugadores()
+        assert.equals(4, elPreso.jugadores().size())
+        assert.equals(4, elPreso.tableros().size())
+    }
 }

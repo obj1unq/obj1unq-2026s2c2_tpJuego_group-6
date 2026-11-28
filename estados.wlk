@@ -107,7 +107,7 @@ object inicio inherits EstadoJuego {
 
    override method mostrar() {
       game.removeVisual(pantallaInicioVisual)
-      game.addVisual(fondoTutorialTeclas)
+      game.addVisual(tutorialDeTeclas)
    }
 
    override method presionarEnter(juego) {
@@ -123,7 +123,7 @@ object tutorialTeclas inherits EstadoJuego {
    }
   
   override method mostrar() {
-      game.removeVisual(fondoTutorialTeclas)
+      game.removeVisual(tutorialDeTeclas)
       game.addVisual(menuJugadoresVisual)
    }
 
@@ -172,6 +172,8 @@ object seleccionAvatares inherits EstadoJuego{ //COMPLETAR
         self.mostrar()
         juego.estado(seleccionPuntaje)
         juego.marcadorMenu().mostrar(juego.puntajeLimiteSeleccionado())
+      } else {
+        juego.marcadorMenu().mostrar(juego.jugadorEligiendo())
       }
     }
     override method mostrar(){
@@ -191,7 +193,7 @@ object seleccionPuntaje inherits EstadoJuego{
     override method siguienteEstado(juego) {
      self.mostrar()
      juego.estado(jugando)
-     juego.comenzarPartidaReal()
+     juego.comenzarPartidaRealV2()
    }
 
    override method mostrar() {

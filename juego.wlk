@@ -11,7 +11,6 @@ object elPreso {
     var property estado = inicio // "INICIO", "SELECCION_JUGADORES", "SELECCION_AVARES", "SELECCION_PUNTAJE", "JUGANDO"
 
     const property jugadores = []
-    const property tableros = []
     var indiceTurno = 0
     var participantesRonda = []
 
@@ -21,16 +20,22 @@ object elPreso {
 
     var cantidadJugadoresSeleccionada = 2
     var puntajeLimiteSeleccionado = 50
-    const puntajesDisponibles = [20,50, 100, 150]//sacar ese 20
+    const puntajesDisponibles = [50, 100, 150]
     var indicePuntaje = 0
     const property marcadorMenu = new Marcador(x = 9, y = 7)
     const property marcadorGanador = new Marcador(x = 8, y = 3)
+    const posicionesTableros = [game.at(1,3), game.at(1,5), game.at(1,7), game.at(1,9)]
+    const posicionesJugadores = [game.at(10, 3), game.at(10, 5), game.at(10, 7), game.at(10, 9)]
 
     method empezarJuego() {
       configuracion.configEscenario()
       configuracion.configControles()
       game.addVisual(pantallaInicioVisual)
       game.start()
+    }
+
+    method cantidadJugadoresSeleccionada(_cantidadJugadoresSeleccionada) { //para caso test
+      cantidadJugadoresSeleccionada = _cantidadJugadoresSeleccionada
     }
 
     method cantidadJugadoresSeleccionada() = cantidadJugadoresSeleccionada
@@ -69,10 +74,6 @@ object elPreso {
 
     method todosEligieronAvatar()= avataresElegidos.size() == cantidadJugadoresSeleccionada
 
-    // method presionarEnter() {
-    //     estado.siguienteEstado(self)  //AVANZA A LOS SIGUIENTE ESTADOS DEL JUEGO
-    // }
-
     method presionarEnter() { //AVANZA A LOS SIGUIENTE ESTADOS DEL JUEGO
       estado.presionarEnter(self)
     }
@@ -103,31 +104,39 @@ object elPreso {
         marcadorMenu.mostrar(puntajeLimiteSeleccionado)
     }
 
-    method comenzarPartidaReal() {
+    method comenzarPartidaRealV2() {
         marcadorMenu.limpiar()
-
-        const posicionesDisponiblesTableros = [game.at(1,3), game.at(1,5), game.at(1,7), game.at(1,9)]
-        const posicionesDisponibles = [game.at(10, 3), game.at(10, 5), game.at(10, 7), game.at(10, 9)]
-
-        (1..cantidadJugadoresSeleccionada).forEach { i =>
-            const pos = posicionesDisponibles.get(i - 1)
-            const post = posicionesDisponiblesTableros.get(i - 1)
-            const t = new Tablero(posicionInicial = post)
-            const m = new Marcador(x = pos.x(), y = pos.y() - 1)
-            const j = new Jugador(numero = i, position = pos, limitePuntaje = puntajeLimiteSeleccionado, tablero = t ,marcador = m, avatar = avataresElegidos.get(i-1))
-
-            jugadores.add(j)
-            tableros.add(t)
-            game.addVisual(j)   // Muestra el sprite del jugador
-            t.mostrar()
-            j.mostrarPuntaje() // Muestra su puntaje abajo
-        }
+        self.crearJugadores()
+        self.mostrarJugadores()
         estado = jugando
         dados.mostrar()
         game.addVisual(selectorCeldas)
         game.addVisual(indicadorTurno)
         self.empezarRonda(jugadores)
     }
+
+    method crearJugadores() {
+        jugadores.addAll((1..cantidadJugadoresSeleccionada).map({i => self.crearJugador(i)}))
+    }
+
+    method crearJugador(indice) {
+      const pos = posicionesJugadores.get(indice - 1)
+      const t = new Tablero(posicionInicial = posicionesTableros.get(indice - 1))
+      const m = new Marcador(x = pos.x(), y = pos.y() - 1)
+      return new Jugador(numero = indice, position = pos, 
+                         limitePuntaje = puntajeLimiteSeleccionado, 
+                         tablero = t ,marcador = m, avatar = avataresElegidos.get(indice-1))   
+    }
+
+    method mostrarJugadores() {
+    jugadores.forEach({j =>
+        game.addVisual(j)  // Muestra el sprite del jugador
+        j.tablero().mostrar()
+        j.mostrarPuntaje() // Muestra su puntaje abajo
+        })
+    }
+
+    method tableros() = jugadores.map({j => j.tablero()}) //Muestra los tableros de cada jugador
 
     method tableroActual() = self.jugadorActual().tablero()
 
@@ -205,7 +214,7 @@ object elPreso {
 
     method empezarRonda(participantes) {
         participantesRonda = participantes
-        tableros.forEach({ tablero => tablero.reiniciarCelda() })
+        self.tableros().forEach({ tablero => tablero.reiniciarCelda() })
         jugadores.forEach({ jugador => jugador.terminoRonda(false) }) //CAMBIAR ESE FALSE
         indiceTurno = 0
         self.saltearQuienNoJuega()
@@ -284,7 +293,7 @@ object elPreso {
 
     method levantarRejas() {
         self.validarSiPuedenLevantarRejas()
-        tableros.forEach({ tableroT => tableroT.levantarRejas() })
+        self.tableros().forEach({ tableroT => tableroT.levantarRejas() })
     }
 
     method validarSiPuedenLevantarRejas() {
@@ -294,6 +303,6 @@ object elPreso {
     }
 
     method estanTodosLosTablerosCerrados() {
-        return tableros.all({ tableroT => tableroT.cadaCeldaEstaCerrada() })
+        return self.tableros().all({ tableroT => tableroT.cadaCeldaEstaCerrada() })
     }
 }
