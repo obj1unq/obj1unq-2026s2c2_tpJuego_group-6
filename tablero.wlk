@@ -18,9 +18,9 @@ class Tablero {
         )
     }
     
-    method jugador() = Jugador //CAMBIAR, ES una referencia global
+    // method jugador() = Jugador //CAMBIAR, ES una referencia global
 
-    method dados() = dados //CAMBIAR, ES una referencia global
+    // method dados() = dados //CAMBIAR, ES una referencia global
 
     method posicionSelector(numeroS) {
       return celdas.get(numeroS - 1).position()
