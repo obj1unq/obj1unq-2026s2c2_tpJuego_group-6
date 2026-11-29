@@ -100,11 +100,11 @@ class EstadoJuego {
 }
 
 object tutorialTeclas  inherits EstadoJuego{
-    override method siguienteEstado(juego){}
+    override method siguienteEstado(juego){}//no hace nada
     override method mostrar() {
       game.removeVisual(tutorialDeTeclas)
       game.addVisual(pantallaInicioVisual)
-    } //no hace nada
+    }
   
   override method presionar3(juego) {
     juego.estado(inicio)
@@ -274,6 +274,6 @@ object finPartida inherits EstadoJuego {
       game.addVisual(ganadorVisual)
     }
 
-    override method presionar3(juego) {}
+    override method presionar3(juego) {} //no hace nada
 }
 
