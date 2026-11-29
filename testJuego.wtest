@@ -1,4 +1,5 @@
 import estados.*
+import fondos.*
 import elementos.*
 import wollok.game.*
 import juego.*
@@ -101,9 +102,35 @@ describe "estados del ElPreso" {
      assert.equals(inicio, elPreso.estado())
     }
 
-    test "el estado es el tutorial de teclas" {
-        elPreso.avanzarEstado()
+    test "avanzar con 1 en inicio y enter con los siguientes estados" {
+        game.clear()
+        elPreso.estado(inicio)
+
+        elPreso.presionarEnter()
+        assert.equals(inicio, elPreso.estado())
+
+        elPreso.presionar1()
+        assert.equals(seleccionJugadores, elPreso.estado())
+
+        elPreso.presionar1()
+        assert.equals(seleccionJugadores, elPreso.estado())
+
+        elPreso.presionarEnter()
+        assert.equals(seleccionAvatares, elPreso.estado())
+    }
+
+    test "el tutorial permite volver al menu con 3" {
+        game.clear()
+        game.addVisual(pantallaInicioVisual)
+        elPreso.estado(inicio)
+
+        elPreso.presionar2()
         assert.equals(tutorialTeclas, elPreso.estado())
+        assert.that(game.allVisuals().contains(tutorialDeTeclas))
+
+        elPreso.presionar3()
+        assert.equals(inicio, elPreso.estado())
+        assert.that(game.allVisuals().contains(pantallaInicioVisual))
     }
 
     test "el estado paso a seleccion de avatares" {
@@ -115,13 +142,11 @@ describe "estados del ElPreso" {
 
     test "cantidad de 3 jugadores en seleccion de jugadores" {
         elPreso.avanzarEstado()
-        elPreso.avanzarEstado()
         elPreso.presionarArriba()
         assert.equals(3, elPreso.cantidadJugadoresSeleccionada())
     }
 
     test "cantidad de 4 jugadores en seleccion de jugadores y despues 3" {
-        elPreso.avanzarEstado()
         elPreso.avanzarEstado()
         elPreso.presionarArriba()
         elPreso.presionarArriba()
@@ -132,7 +157,6 @@ describe "estados del ElPreso" {
     }
 
     test "el limite de puntos es de 100 y 150 y vuelve a 100 y 50" {
-        elPreso.avanzarEstado()
         elPreso.avanzarEstado()
         elPreso.avanzarEstado()
         elPreso.avanzarEstado()
@@ -160,7 +184,6 @@ describe "Pasar de turno" {
         selectorCeldas.position(game.at(1,5))
         selectorCeldas.numero(1)
 
-        elPreso.avanzarEstado()
         elPreso.avanzarEstado()
         elPreso.avanzarEstado()
         elPreso.avanzarEstado()

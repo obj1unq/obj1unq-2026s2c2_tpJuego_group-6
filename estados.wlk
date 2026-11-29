@@ -88,6 +88,7 @@ class EstadoJuego {
     method siguienteEstado(juego) //abstracto
     method mostrar() //abstracto
     method presionarEnter(juego){}
+    method presionar1(juego){}
     method presionarArriba(juego){}
     method presionarAbajo(juego){}
     method presionarDerecha(juego, selectorActual){}   //prefiero con arriba y abajo pero como quieras
@@ -95,43 +96,43 @@ class EstadoJuego {
     method presionarEspacio(juego, selectorActual){}
     method presionarG(juego){}
     method presionarDelete(juego){} 
-    method levantarRejas(juego){} 
+    method presionar3(juego) {juego.resetear()} 
 }
 
-
+object tutorialTeclas  inherits EstadoJuego{
+    override method siguienteEstado(juego){}//no hace nada
+    override method mostrar() {
+      game.removeVisual(tutorialDeTeclas)
+      game.addVisual(pantallaInicioVisual)
+    }
+  
+  override method presionar3(juego) {
+    juego.estado(inicio)
+    self.mostrar()
+  }
+}
 object inicio inherits EstadoJuego {
     override method siguienteEstado(juego) {
-     self.mostrar()
-     juego.estado(tutorialTeclas)
-   }
-
-   override method mostrar() {
-      game.removeVisual(pantallaInicioVisual)
-      game.addVisual(tutorialDeTeclas)
-   }
-
-   override method presionarEnter(juego) {
-     self.siguienteEstado(juego)
-   }
-}
-
-object tutorialTeclas inherits EstadoJuego {
-  override method siguienteEstado(juego) {
      self.mostrar()
      juego.estado(seleccionJugadores)
      juego.marcadorMenu().mostrar(juego.cantidadJugadoresSeleccionada())
    }
-  
-  override method mostrar() {
-      game.removeVisual(tutorialDeTeclas)
+
+   override method mostrar() {
+      game.removeVisual(pantallaInicioVisual)
       game.addVisual(menuJugadoresVisual)
    }
 
-   override method presionarEnter(juego) {
+   override method presionar1(juego) {
      self.siguienteEstado(juego)
    }
-}
 
+  method presionar2(juego) {
+    juego.estado(tutorialTeclas)
+    game.removeVisual(pantallaInicioVisual)
+    game.addVisual(tutorialDeTeclas)
+  }
+}
 
 object seleccionJugadores inherits EstadoJuego {
     override method siguienteEstado(juego) {
@@ -227,7 +228,7 @@ object jugando inherits EstadoJuego {
     }
 
     override method mostrar() {
-        game.addVisual(fondoVisual)//cambiar por que esta de mas
+        game.addVisual(fondoVisual)
    }
 
     override method presionarEspacio(juego, selectorActual) {
@@ -246,16 +247,16 @@ object jugando inherits EstadoJuego {
         juego.cancelarJugada()
     }
 
-    override method levantarRejas(juego) {
-        juego.levantarRejas()
-    }
+    // override method levantarRejas(juego) {
+    //     juego.levantarRejas()
+    // }
     override method presionarDerecha(juego, selectorActual) {
         selectorActual.moverDerecha()
     }
 
     override method presionarIzquierda(juego, selectorActual) {
         selectorActual.moverIzquierda()
-    }
+    }  
 }
 
 object finPartida inherits EstadoJuego { 
@@ -272,5 +273,7 @@ object finPartida inherits EstadoJuego {
       game.addVisual(fondoFinPartida)
       game.addVisual(ganadorVisual)
     }
+
+    override method presionar3(juego) {} //no hace nada
 }
 

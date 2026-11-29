@@ -82,6 +82,41 @@ object elPreso {
       estado.siguienteEstado(self)
     }
 
+    method presionar1() {
+      estado.presionar1(self)
+    }
+
+    method presionar2() {
+      estado.presionar2(self)
+    }
+
+    method presionar3() {
+      estado.presionar3(self)
+    }
+
+    method resetear() {
+      marcadorMenu.limpiar()
+      marcadorGanador.limpiar()
+      game.clear()
+      self.resetearAtributos()
+      configuracion.configControles() //habilito devuelta los controles por clear()
+      estado = inicio
+      game.addVisual(pantallaInicioVisual)
+    }
+
+    method resetearAtributos() { //reseteo todos los atributos
+      jugadores.clear()
+      participantesRonda = []
+      indiceTurno = 0
+      avataresLibres.clear()
+      avataresElegidos.clear()
+      indiceAvatar = 0
+      cantidadJugadoresSeleccionada = 2
+      indicePuntaje = 0
+      puntajeLimiteSeleccionado = puntajesDisponibles.first()
+      selectorCeldas.position(game.at(1,5))
+    }
+
     method incrementarJugadores() {
         cantidadJugadoresSeleccionada = estado.cantidadDeJugadoresAJugar(cantidadJugadoresSeleccionada)
         marcadorMenu.mostrar(cantidadJugadoresSeleccionada)
