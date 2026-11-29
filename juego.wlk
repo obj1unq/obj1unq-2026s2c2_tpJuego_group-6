@@ -26,7 +26,6 @@ object elPreso {
     const property marcadorGanador = new Marcador(x = 8, y = 3)
     const posicionesTableros = [game.at(1,3), game.at(1,5), game.at(1,7), game.at(1,9)]
     const posicionesJugadores = [game.at(10, 3), game.at(10, 5), game.at(10, 7), game.at(10, 9)]
-    //const selectores = (1..4)
 
     method empezarJuego() {
       configuracion.configEscenario()
