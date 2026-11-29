@@ -97,7 +97,7 @@ object dados {
 }
 
 object selectorCeldas {
-    var property position = game.at(1,5)//game.origin().right(1).up(5)
+    var property position = game.at(1,5)
     var property numero = 1
 
     method image() = "selector-rojo.png"

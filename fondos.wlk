@@ -5,7 +5,8 @@ class Fondo {
     method image()
 }
 object pantallaInicioVisual inherits Fondo{
-    override method image() = "pantalla-inicio.png"
+    //override method image() = "pantalla-inicio.png"
+    override method image() = "fondoinicial.png"
 }
 
 object menuJugadoresVisual inherits Fondo {
@@ -25,7 +26,7 @@ object fondoVisual inherits Fondo {
 }
 
 object tutorialDeTeclas inherits Fondo {
-    override method image() = "fondoTutorialTeclas.png"
+    override method image() = "teclasTutorial.png"
 }
 
 object fondoFinPartida inherits Fondo {

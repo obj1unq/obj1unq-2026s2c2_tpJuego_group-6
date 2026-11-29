@@ -26,6 +26,7 @@ object elPreso {
     const property marcadorGanador = new Marcador(x = 8, y = 3)
     const posicionesTableros = [game.at(1,3), game.at(1,5), game.at(1,7), game.at(1,9)]
     const posicionesJugadores = [game.at(10, 3), game.at(10, 5), game.at(10, 7), game.at(10, 9)]
+    //const selectores = (1..4)
 
     method empezarJuego() {
       configuracion.configEscenario()
@@ -80,6 +81,41 @@ object elPreso {
 
     method avanzarEstado() {
       estado.siguienteEstado(self)
+    }
+
+    method presionar1() {
+      estado.presionar1(self)
+    }
+
+    method presionar2() {
+      estado.presionar2(self)
+    }
+
+    method presionar3() {
+      estado.presionar3(self)
+    }
+
+    method resetear() {
+      marcadorMenu.limpiar()
+      marcadorGanador.limpiar()
+      game.clear()
+      self.resetearAtributos()
+      configuracion.configControles() //habilito devuelta los controles por clear()
+      estado = inicio
+      game.addVisual(pantallaInicioVisual)
+    }
+
+    method resetearAtributos() { //reseteo todos los atributos
+      jugadores.clear()
+      participantesRonda = []
+      indiceTurno = 0
+      avataresLibres.clear()
+      avataresElegidos.clear()
+      indiceAvatar = 0
+      cantidadJugadoresSeleccionada = 2
+      indicePuntaje = 0
+      puntajeLimiteSeleccionado = puntajesDisponibles.first()
+      selectorCeldas.position(game.at(1,5))
     }
 
     method incrementarJugadores() {
