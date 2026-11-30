@@ -89,14 +89,15 @@ class EstadoJuego {
     method mostrar() //abstracto
     method presionarEnter(juego){}
     method presionar1(juego){}
+    method presionar2(juego){}
+    method presionar3(juego) {juego.resetear()}
     method presionarArriba(juego){}
     method presionarAbajo(juego){}
-    method presionarDerecha(juego, selectorActual){}   //prefiero con arriba y abajo pero como quieras
-    method presionarIzquierda(juego, selectorActual){} 
-    method presionarEspacio(juego, selectorActual){}
+    method presionarDerecha(juego){}   //prefiero con arriba y abajo pero como quieras
+    method presionarIzquierda(juego){} 
+    method presionarEspacio(juego){}
     method presionarG(juego){}
-    method presionarDelete(juego){} 
-    method presionar3(juego) {juego.resetear()} 
+    method presionarDelete(juego){}  
 }
 
 object tutorialTeclas  inherits EstadoJuego{
@@ -127,7 +128,7 @@ object inicio inherits EstadoJuego {
      self.siguienteEstado(juego)
    }
 
-  method presionar2(juego) {
+  override method presionar2(juego) {
     juego.estado(tutorialTeclas)
     game.removeVisual(pantallaInicioVisual)
     game.addVisual(tutorialDeTeclas)
@@ -231,8 +232,8 @@ object jugando inherits EstadoJuego {
         game.addVisual(fondoVisual)
    }
 
-    override method presionarEspacio(juego, selectorActual) {
-        juego.elegirCelda(selectorActual)
+    override method presionarEspacio(juego) {
+        juego.elegirCelda()
     }
 
     override method presionarG(juego) {
@@ -247,15 +248,12 @@ object jugando inherits EstadoJuego {
         juego.cancelarJugada()
     }
 
-    // override method levantarRejas(juego) {
-    //     juego.levantarRejas()
-    // }
-    override method presionarDerecha(juego, selectorActual) {
-        selectorActual.moverDerecha()
+    override method presionarDerecha(juego) {
+        juego.selectorActual().moverDerecha()
     }
 
-    override method presionarIzquierda(juego, selectorActual) {
-        selectorActual.moverIzquierda()
+    override method presionarIzquierda(juego) {
+        juego.selectorActual().moverIzquierda()
     }  
 }
 

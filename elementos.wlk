@@ -11,8 +11,8 @@ class Celda {
     method image() = "numero-" + numero + ".png"
 
     method mostrar() {
-        game.addVisual(new BordeCelda(position = position))
         game.addVisual(self)
+        game.addVisual(new BordeCelda(position = position))
     }
 
     method alternarEstado() {

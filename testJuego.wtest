@@ -6,7 +6,7 @@ import juego.*
 import tablero.*
 
 describe "Movimiento de selector" {
-
+    const selectorCeldas = new Selector(tablero = new Tablero(posicionInicial = game.at(1,5)), nroColor = 1)
     test "selector de celdas esta en la posicion 1 y 5" {
         assert.equals(game.at(1,5), selectorCeldas.position())
     }
@@ -181,8 +181,6 @@ describe "Pasar de turno" {
         elPreso.jugadores().clear()
         elPreso.tableros().clear()
         elPreso.estado(inicio)
-        selectorCeldas.position(game.at(1,5))
-        selectorCeldas.numero(1)
 
         elPreso.avanzarEstado()
         elPreso.avanzarEstado()
