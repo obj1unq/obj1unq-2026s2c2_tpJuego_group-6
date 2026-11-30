@@ -8,7 +8,10 @@ class Jugador {
   var property numero
   const tablero
   const marcador
-  var property avatar   
+  var property avatar
+  const selector
+
+  method selector() = selector   
 
   method puntaje() = puntaje
 

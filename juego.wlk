@@ -26,6 +26,7 @@ object elPreso {
     const property marcadorGanador = new Marcador(x = 8, y = 3)
     const posicionesTableros = [game.at(1,3), game.at(1,5), game.at(1,7), game.at(1,9)]
     const posicionesJugadores = [game.at(10, 3), game.at(10, 5), game.at(10, 7), game.at(10, 9)]
+    const selectores = [1,2,3,4]
 
     method empezarJuego() {
       configuracion.configEscenario()
@@ -114,7 +115,7 @@ object elPreso {
       cantidadJugadoresSeleccionada = 2
       indicePuntaje = 0
       puntajeLimiteSeleccionado = puntajesDisponibles.first()
-      selectorCeldas.position(game.at(1,5))
+      self.selectorActual().reiniciarN()
     }
 
     method incrementarJugadores() {
@@ -145,7 +146,7 @@ object elPreso {
         self.mostrarJugadores()
         estado = jugando
         dados.mostrar()
-        game.addVisual(selectorCeldas)
+        //game.addVisual(selectorCeldas)
         game.addVisual(indicadorTurno)
         self.empezarRonda(jugadores)
     }
@@ -158,18 +159,22 @@ object elPreso {
       const pos = posicionesJugadores.get(indice - 1)
       const t = new Tablero(posicionInicial = posicionesTableros.get(indice - 1))
       const m = new Marcador(x = pos.x(), y = pos.y() - 1)
+      const s = new Selector(tablero = t, nroColor = selectores.get(indice - 1))
       return new Jugador(numero = indice, position = pos, 
                          limitePuntaje = puntajeLimiteSeleccionado, 
-                         tablero = t ,marcador = m, avatar = avataresElegidos.get(indice-1))   
+                         tablero = t ,marcador = m, avatar = avataresElegidos.get(indice-1), selector = s)   
     }
 
     method mostrarJugadores() {
     jugadores.forEach({j =>
         game.addVisual(j)  // Muestra el sprite del jugador
         j.tablero().mostrar()
-        j.mostrarPuntaje() // Muestra su puntaje abajo
+        j.mostrarPuntaje()
+        game.addVisual(j.selector()) // Muestra su puntaje abajo
         })
     }
+
+    method selectorActual() = self.jugadorActual().selector()
 
     method tableros() = jugadores.map({j => j.tablero()}) //Muestra los tableros de cada jugador
 
@@ -201,7 +206,7 @@ object elPreso {
     }
 
     method reacomodarSelector() {
-        selectorCeldas.position(self.tableroActual().posicionSelector(selectorCeldas.numeroSeleccionado()))
+        jugadores.forEach({j => j.selector().reiniciarN()})
     }
 
     method pasarTurnoSinJugada() {

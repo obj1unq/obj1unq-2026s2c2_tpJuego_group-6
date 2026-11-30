@@ -2,7 +2,7 @@ import juego.*
 import elementos.*
 object configuracion {
     const juego = elPreso
-    const selector = selectorCeldas
+    //const selector = selectorCeldas
     method configEscenario() {
         game.title("El Preso")
         game.height(11)
@@ -21,9 +21,9 @@ object configuracion {
         keyboard.num(3).onPressDo({juego.presionar3()}) //volver al menu
   
         // Controles dentro del juego
-        keyboard.right().onPressDo({ juego.moverDerecha(selector) })
-        keyboard.left().onPressDo({ juego.moverIzquierda(selector) })
-        keyboard.space().onPressDo({ juego.presionarEspacio(selector) })
+        keyboard.right().onPressDo({ juego.moverDerecha(elPreso.selectorActual()) })
+        keyboard.left().onPressDo({ juego.moverIzquierda(elPreso.selectorActual()) })
+        keyboard.space().onPressDo({ juego.presionarEspacio(elPreso.selectorActual()) })
         keyboard.g().onPressDo({ juego.presionarG() })
         //keyboard.p().onPressDo({ juego.presionarP() }) //CONFIRMAR JUGADA PASA A SER EL ENTER
         keyboard.backspace().onPressDo({ juego.presionarDelete() }) //CANCELAR JUGADA PASA DE TECLA C A DELETE
