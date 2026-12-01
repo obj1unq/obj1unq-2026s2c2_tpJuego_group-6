@@ -141,9 +141,17 @@ object elPreso {
     var indicePuntaje = 0
     const property marcadorMenu = new Marcador(x = 9, y = 7)
     const property marcadorGanador = new Marcador(x = 8, y = 3)
-    const posicionesTableros = [game.at(1,3), game.at(1,5), game.at(1,7), game.at(1,9)]
-    const posicionesJugadores = [game.at(10, 3), game.at(10, 5), game.at(10, 7), game.at(10, 9)]
+    //const posicionesTableros = [game.at(1,3), game.at(1,5), game.at(1,7), game.at(1,9)]
+    //const posicionesJugadores = [game.at(10, 3), game.at(10, 5), game.at(10, 7), game.at(10, 9)]
     var ronda = null
+    
+    method posicionesTableros() {
+      return [game.at(1,3), game.at(1,5), game.at(1,7), game.at(1,9)]
+    }
+
+    method posicionesJugadores() {
+      return [game.at(10, 3), game.at(10, 5), game.at(10, 7), game.at(10, 9)]
+    }
 
 
     method empezarJuego() {
@@ -273,8 +281,8 @@ object elPreso {
     }
 
     method crearJugador(indice) {
-      const pos = posicionesJugadores.get(indice - 1)
-      const t = new Tablero(posicionInicial = posicionesTableros.get(indice - 1))
+      const pos = self.posicionesJugadores().get(indice - 1)
+      const t = new Tablero(posicionInicial = self.posicionesTableros().get(indice - 1))
       const m = new Marcador(x = pos.x(), y = pos.y() - 1)
       const s = new Selector(tablero = t, nroColor = indice)
       return new Jugador(numero = indice, position = pos, 
