@@ -43,15 +43,15 @@ object indicadorTurno {
 
 object vistaAvatar {
   const juego = elPreso
-  var property position = game.at(6,4)
-  method image() = "amongusGrande-" + juego.avatarEnSeleccion() + ".png"
+  var property position = game.at(7,4)
+  method image() = "avatarGrande-" + juego.avatarEnSeleccion() + ".png"
 }
 
 object ganadorVisual {
     var property position = game.at(6,4)
     var property ganador = null
 
-    method image() = "amongusGrande-" + ganador.avatar() + ".png"
+    method image() = "avatarGrande-" + ganador.avatar() + ".png"
 }
 
 object avisoTirarDados {
