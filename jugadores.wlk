@@ -12,6 +12,8 @@ class Jugador {
   var property avatar
   const selector
 
+  method estaEnJuego() = not terminoRonda
+
   method selector() = selector   
 
   method puntaje() = puntaje

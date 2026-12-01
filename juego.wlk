@@ -20,9 +20,9 @@ class Ronda {
 
     method jugadoresActivos() = participantes.filter({ jugador => not jugador.estaEliminado() })
 
-    method hayJugadoresEnJuego() = participantes.any({j => self.estaEnJuego(j)})
+    method hayJugadoresEnJuego() = participantes.any({j => j.estaEnJuego()})
 
-    method estaEnJuego(jugador) = participantes.contains(jugador) and not jugador.terminoRonda()
+    //method estaEnJuego(jugador) = participantes.contains(jugador) and not jugador.terminoRonda()
 
     method pasarTurno() {
         if (self.hayJugadoresEnJuego()) {
@@ -30,8 +30,10 @@ class Ronda {
             self.saltearQuienNoJuega()
             fase = esperandoTirada
             game.say(self.jugadorActual(), self.jugadorActual().indicarSuTurno()) //INDICA EN PANTALLA CUANDO ES EL TURNO DEL JUGADOR ACTUAL
-            elPreso.reacomodarSelector()
-        }
+            participantes.forEach({p => p.selector().reiniciarN()})
+        }// else {
+         //  elPreso.terminarRonda() //doble conocimiento, arreglar urgente
+         //}
     }
 
     // method pasarTurno() {
@@ -43,16 +45,16 @@ class Ronda {
     //      elPreso.reacomodarSelector()
     // }
 
-    method validarSiHayJugadoresEnJuego() {
-        if(not self.hayJugadoresEnJuego()) {
-            self.error("no hay jugadores en juego")
-        }
-    } 
+    // method validarSiHayJugadoresEnJuego() {
+    //     if(not self.hayJugadoresEnJuego()) {
+    //         self.error("no hay jugadores en juego")
+    //     }
+    // } 
 
     method saltearQuienNoJuega() {
-        if (not self.estaEnJuego(self.jugadorActual())) {
-                    indiceTurno = (indiceTurno + 1) % participantes.size()
-                    self.saltearQuienNoJuega()
+        if (not self.jugadorActual().estaEnJuego()) {
+            indiceTurno = (indiceTurno + 1) % participantes.size()
+            self.saltearQuienNoJuega()
         }
     }
 
