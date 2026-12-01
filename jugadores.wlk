@@ -1,4 +1,5 @@
 import wollok.game.*
+import elementos.*
 
 class Jugador {
   var puntaje = 0
@@ -42,6 +43,24 @@ class Jugador {
 
   method indicarSuTurno() {
     return "Es tu turno jugador nro " + numero + ", toca G Para tirar los dados"
+  }
+
+  method tieneJugadaEnTablero() {
+    return tablero.hayJugadaPosible()
+  }
+
+  method confirmarJugadaTablero() {
+    tablero.confirmarJugada(self)
+  }
+
+  method terminarParticipacion() {
+    tablero.sumarPuntos(self)
+    if (tablero.cadaCeldaEstaCerrada()) {
+        self.restar10()
+    }
+    tablero.deshabilitarJugada()
+    dados.habilitarJugadaDado()
+    terminoRonda = true
   }
 
   

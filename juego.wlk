@@ -7,11 +7,126 @@ import estados.*
 import fondos.*
 import config.*
 
+class Ronda {
+    var property fase = esperandoTirada
+    const participantes
+    var indiceTurno = 0
+
+    method participantes() = participantes 
+
+    method jugadorActual() {
+        return participantes.get(indiceTurno)
+    }
+
+    method jugadoresActivos() = participantes.filter({ jugador => not jugador.estaEliminado() })
+
+    method hayJugadoresEnJuego() = participantes.any({j => self.estaEnJuego(j)})
+
+    method estaEnJuego(jugador) = participantes.contains(jugador) and not jugador.terminoRonda()
+
+    method pasarTurno() {
+        if (self.hayJugadoresEnJuego()) {
+            indiceTurno = (indiceTurno + 1) % participantes.size()
+            self.saltearQuienNoJuega()
+            fase = esperandoTirada
+            game.say(self.jugadorActual(), self.jugadorActual().indicarSuTurno()) //INDICA EN PANTALLA CUANDO ES EL TURNO DEL JUGADOR ACTUAL
+            elPreso.reacomodarSelector()
+        }
+    }
+
+    // method pasarTurno() {
+    //      self.validarSiHayJugadoresEnJuego()
+    //      indiceTurno = (indiceTurno + 1) % participantes.size()
+    //      self.saltearQuienNoJuega()
+    //      fase = esperandoTirada
+    //      game.say(self.jugadorActual(), self.jugadorActual().indicarSuTurno()) //INDICA EN PANTALLA CUANDO ES EL TURNO DEL JUGADOR ACTUAL
+    //      elPreso.reacomodarSelector()
+    // }
+
+    method validarSiHayJugadoresEnJuego() {
+        if(not self.hayJugadoresEnJuego()) {
+            self.error("no hay jugadores en juego")
+        }
+    } 
+
+    method saltearQuienNoJuega() {
+        if (not self.estaEnJuego(self.jugadorActual())) {
+                    indiceTurno = (indiceTurno + 1) % participantes.size()
+                    self.saltearQuienNoJuega()
+        }
+    }
+
+    method tirarDados() {
+      fase.tirarDados(self)
+    }
+
+    method elegirCelda(selector) {
+      fase.elegirCelda(self,selector)
+    }
+
+    method confirmarJugada() {
+      fase.confirmarJugada(self)
+    }
+
+    method cancelarJugada() {
+      fase.cancelarJugada(self)
+    }
+
+
+}
+
+object esperandoTirada {
+    method tirarDados(ronda) {
+        const jugador = ronda.jugadorActual()
+        dados.tirar()
+        jugador.tablero().habilitarJugada()
+        if(jugador.tieneJugadaEnTablero()) {
+            ronda.fase(elegiendoJugada)
+        } else {
+            jugador.terminarParticipacion()
+            ronda.pasarTurno()
+        }
+    } 
+
+    method elegirCelda(ronda,selector) {
+        const tablero = ronda.jugadorActual().tablero()
+        tablero.elegir(selector,dados.puntaje())
+    }
+    method confirmarJugada(ronda) {}
+    method cancelarJugada(ronda) {}
+}
+
+object elegiendoJugada {
+
+    method elegirCelda(ronda,selector) {
+        const tablero = ronda.jugadorActual().tablero()
+        tablero.elegir(selector,dados.puntaje())
+    }
+
+    method confirmarJugada(ronda) {
+      const jugador = ronda.jugadorActual()
+      jugador.confirmarJugadaTablero()
+      if(jugador.tablero().yaNoHayJugadas()){
+        jugador.terminarParticipacion()
+      }
+      ronda.pasarTurno()
+    }
+
+    method cancelarJugada(ronda) {
+        const tablero = ronda.jugadorActual().tablero()
+        tablero.cancelarSeleccion()
+        tablero.habilitarJugada()
+    }
+
+    method tirarDados(ronda) {} 
+
+}
+
 object elPreso {
     var property estado = inicio // "INICIO", "SELECCION_JUGADORES", "SELECCION_AVATARES", "SELECCION_PUNTAJE", "JUGANDO"
 
     const property jugadores = []
-    var indiceTurno = 0
+    //var indiceTurno = 0
     var participantesRonda = []
 
     const avataresLibres = []
@@ -26,6 +141,7 @@ object elPreso {
     const property marcadorGanador = new Marcador(x = 8, y = 3)
     const posicionesTableros = [game.at(1,3), game.at(1,5), game.at(1,7), game.at(1,9)]
     const posicionesJugadores = [game.at(10, 3), game.at(10, 5), game.at(10, 7), game.at(10, 9)]
+    var ronda = null
 
 
     method empezarJuego() {
@@ -108,7 +224,7 @@ object elPreso {
     method resetearAtributos() { //reseteo todos los atributos
       jugadores.clear()
       participantesRonda = []
-      indiceTurno = 0
+      //indiceTurno = 0
       avataresLibres.clear()
       avataresElegidos.clear()
       indiceAvatar = 0
@@ -179,61 +295,65 @@ object elPreso {
 
     method tableroActual() = self.jugadorActual().tablero()
 
-    method jugadorActual() = jugadores.get(indiceTurno)
+    //method jugadorActual() = jugadores.get(indiceTurno)
 
-    method estaEnJuego(jugador) = participantesRonda.contains(jugador) and not jugador.terminoRonda()
+    method jugadorActual() = ronda.jugadorActual()
 
-    method hayJugadoresEnJuego() = jugadores.any({ j => self.estaEnJuego(j) })
+    //method estaEnJuego(jugador) = participantesRonda.contains(jugador) and not jugador.terminoRonda()
 
-    method pasarTurno() {
-        if (self.hayJugadoresEnJuego()) {
-            indiceTurno = (indiceTurno + 1) % jugadores.size()
-            self.saltearQuienNoJuega()
-            self.reacomodarSelector()
-            game.say(self.jugadorActual(), self.jugadorActual().indicarSuTurno()) //INDICA EN PANTALLA CUANDO ES EL TURNO DEL JUGADOR ACTUAL
-        } else {
-            self.terminarRonda()
-        }
-    }
+    //method hayJugadoresEnJuego() = jugadores.any({ j => self.estaEnJuego(j) })
+
+    // method pasarTurno() {
+    //     if (self.hayJugadoresEnJuego()) {
+    //         indiceTurno = (indiceTurno + 1) % jugadores.size()
+    //         self.saltearQuienNoJuega()
+    //         self.reacomodarSelector()
+    //         game.say(self.jugadorActual(), self.jugadorActual().indicarSuTurno()) //INDICA EN PANTALLA CUANDO ES EL TURNO DEL JUGADOR ACTUAL
+    //     } else {
+    //         self.terminarRonda()
+    //     }
+    // }
 
 
-    method saltearQuienNoJuega() {
-        if (not self.estaEnJuego(self.jugadorActual())) {
-            indiceTurno = (indiceTurno + 1) % jugadores.size()
-            self.saltearQuienNoJuega()
-        }
-    }
+    // method saltearQuienNoJuega() {
+    //     if (not self.estaEnJuego(self.jugadorActual())) {
+    //         indiceTurno = (indiceTurno + 1) % jugadores.size()
+    //         self.saltearQuienNoJuega()
+    //     }
+    // }
 
     method reacomodarSelector() {
         jugadores.forEach({j => j.selector().reiniciarN()})
     }
 
-    method pasarTurnoSinJugada() {
-        self.validarNoHayJugadaPosible()
-        self.terminarParticipacion()
-        self.pasarTurno()
-        //dados.tirar() //dejarlo o no a criterio
-    }
+    // method pasarTurnoSinJugada() {
+    //     self.validarNoHayJugadaPosible()
+    //     self.terminarParticipacion()
+    //     self.pasarTurno()
+    //     //dados.tirar() //dejarlo o no a criterio
+    // }
 
-    method validarNoHayJugadaPosible() {
-        if (self.tableroActual().hayJugadaPosible()) {
-            self.error("Todavia hay una jugada posible")
-        }
-    }
+    // method validarNoHayJugadaPosible() {
+    //     if (self.tableroActual().hayJugadaPosible()) {
+    //         self.error("Todavia hay una jugada posible")
+    //     }
+    // }
 
-    method terminarParticipacion() {
-        const jugador = self.jugadorActual()
-        const tablero = self.tableroActual()
-        tablero.sumarPuntos(jugador)
-        if (tablero.cadaCeldaEstaCerrada()) {
-            jugador.restar10()
-        }
-        tablero.deshabilitarJugada()
-        dados.habilitarJugadaDado()
-        jugador.terminoRonda(true) //CAMBIAR ESE TRUE
-    }
+    // method terminarParticipacion() {
+    //     const jugador = self.jugadorActual()
+    //     const tablero = self.tableroActual()
+    //     tablero.sumarPuntos(jugador)
+    //     if (tablero.cadaCeldaEstaCerrada()) {
+    //         jugador.restar10()
+    //     }
+    //     tablero.deshabilitarJugada()
+    //     dados.habilitarJugadaDado()
+    //     jugador.terminoRonda(true) //CAMBIAR ESE TRUE
+    // }
 
-    method jugadoresActivos() = jugadores.filter({ jugador => not jugador.estaEliminado() })
+    //method jugadoresActivos() = jugadores.filter({ jugador => not jugador.estaEliminado() }) //borra a los jugadores que sobrepasaron los limites de puntos.
+
+    method jugadoresActivos() = ronda.jugadoresActivos()
 
     method terminarRonda() {
         const restantes = self.jugadoresActivos()
@@ -247,16 +367,24 @@ object elPreso {
     }
 
     method empezarOvertime(){
+        participantesRonda = ronda.participantes()
         participantesRonda.forEach({jugador=> jugador.reiniciarPuntaje()})
         self.empezarRonda(participantesRonda)
     }
 
+    // method empezarRonda(participantes) {
+    //     participantesRonda = participantes
+    //     self.tableros().forEach({ tablero => tablero.reiniciarCelda() })
+    //     jugadores.forEach({ jugador => jugador.terminoRonda(false) }) //CAMBIAR ESE FALSE
+    //     indiceTurno = 0
+    //     self.saltearQuienNoJuega()
+    //     self.reacomodarSelector()
+    // }
+
     method empezarRonda(participantes) {
-        participantesRonda = participantes
         self.tableros().forEach({ tablero => tablero.reiniciarCelda() })
+        ronda = new Ronda(participantes = participantes)
         jugadores.forEach({ jugador => jugador.terminoRonda(false) }) //CAMBIAR ESE FALSE
-        indiceTurno = 0
-        self.saltearQuienNoJuega()
         self.reacomodarSelector()
     }
 
@@ -307,28 +435,51 @@ object elPreso {
         estado.levantarRejas(self)
     }
 
+    // method elegirCelda() {
+    //     self.tableroActual().elegir(self.selectorActual().numeroSeleccionado(), dados.puntaje())
+    // }
+
     method elegirCelda() {
-        self.tableroActual().elegir(self.selectorActual().numeroSeleccionado(), dados.puntaje())
+        ronda.elegirCelda(self.selectorActual())
     }
+
+    // method tirarDados() {
+    //     dados.tirar()
+    //     self.tableroActual().habilitarJugada()
+    //     self.pasarTurnoSinJugada()
+    // }
 
     method tirarDados() {
-        dados.tirar()
-        self.tableroActual().habilitarJugada()
-        self.pasarTurnoSinJugada()
+        ronda.tirarDados()
+        if(not ronda.hayJugadoresEnJuego()){
+            self.terminarRonda()
+        }
     }
+
+    // method confirmarJugada() {
+    //     self.tableroActual().confirmarJugada(self.jugadorActual())
+    //     if (self.tableroActual().yaNoHayJugadas()) {
+    //         self.terminarParticipacion()
+    //     }
+    //     self.pasarTurno()
+    // }
 
     method confirmarJugada() {
-        self.tableroActual().confirmarJugada(self.jugadorActual())
-        if (self.tableroActual().yaNoHayJugadas()) {
-            self.terminarParticipacion()
+        ronda.confirmarJugada()
+        if(not ronda.hayJugadoresEnJuego()){
+            self.terminarRonda()
         }
-        self.pasarTurno()
     }
 
+    // method cancelarJugada() {
+    //     self.tableroActual().cancelarSeleccion()
+    //     self.tableroActual().habilitarJugada()
+    // }
+
     method cancelarJugada() {
-        self.tableroActual().cancelarSeleccion()
-        self.tableroActual().habilitarJugada()
+        ronda.cancelarJugada()
     }
+
 
     method levantarRejas() {
         self.validarSiPuedenLevantarRejas()

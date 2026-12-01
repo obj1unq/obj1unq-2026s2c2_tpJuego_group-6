@@ -58,8 +58,9 @@ class Tablero {
         estadoEleccion = elegido
     }
 
-    method elegir(numeroC, puntaje){
-        const celda = celdas.get(numeroC - 1)
+    method elegir(numeroS, puntaje){
+        const selector = numeroS //numeroC seria el numero en donde esta ubicado el selector en el tablero actual
+        const celda = celdas.get(selector.numeroSeleccionado() - 1) // puede romper capaz
         self.validarPuedeElegir(celda)
         celda.alternarEstado()
         self.agregarCeldaElegida(celda)
