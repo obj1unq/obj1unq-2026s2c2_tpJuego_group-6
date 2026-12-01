@@ -83,7 +83,7 @@ object esperandoTirada {
         dados.tirar()
         jugador.tablero().habilitarJugada()
         if(jugador.tieneJugadaEnTablero()) {
-            ronda.fase(elegiendoJugada)
+            ronda.fase(eligiendoJugada)
         } else {
             jugador.terminarParticipacion()
             ronda.pasarTurno()
@@ -98,7 +98,7 @@ object esperandoTirada {
     method cancelarJugada(ronda) {}
 }
 
-object elegiendoJugada {
+object eligiendoJugada {
 
     method elegirCelda(ronda,selector) {
         const tablero = ronda.jugadorActual().tablero()
@@ -108,7 +108,7 @@ object elegiendoJugada {
     method confirmarJugada(ronda) {
       const jugador = ronda.jugadorActual()
       jugador.confirmarJugadaTablero()
-      if(jugador.tablero().yaNoHayJugadas()){
+      if(jugador.tablero().yaNoHayJugadas()){ //yaNoHayJugadasEnTablero()
         jugador.terminarParticipacion()
       }
       ronda.pasarTurno()
