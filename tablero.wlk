@@ -2,10 +2,12 @@ import wollok.game.*
 import elementos.*
 import jugadores.*
 import estados.*
+import juego.*
 class Tablero {
     var estadoEleccion = noElegido //elegido o noElegido, indica si se puede elegir algunas de las celdas. CAMBIAR SI ES NECESARIO
     const posicionInicial
     const celdasElegidas = []
+    const juego = elPreso
 
     method estadoEleccion(_estadoEleccion) {
       estadoEleccion = _estadoEleccion
@@ -62,7 +64,7 @@ class Tablero {
         celda.alternarEstado()
         self.agregarCeldaElegida(celda)
         self.evaluarElegidas(puntaje)
-        self.mostrarVisualSelector(selectorCeldas) //CAMBIAR
+        self.mostrarVisualSelector(juego.selectorActual()) //CAMBIAR
     }
 
     method mostrarVisualSelector(selector) {
@@ -81,7 +83,7 @@ class Tablero {
     }
 
     method evaluarElegidas(puntaje){
-        self.mostrarVisualSelector(selectorCeldas) //CAMBIAR
+        self.mostrarVisualSelector(juego.selectorActual()) //CAMBIAR
         self.validarEvaluarElegidas(self.sumaElegidas(),puntaje) //revisar porque con la validacion tapa el borde rojo de la celda al sacar el mostrarVisualSelector
         celdasElegidas.forEach({celda => celda.alternarEstado()})
         celdasElegidas.clear()

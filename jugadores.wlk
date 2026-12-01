@@ -2,13 +2,16 @@ import wollok.game.*
 
 class Jugador {
   var puntaje = 0
-  var property limitePuntaje = 50 //PUNTAJE BASE, a cambiar porque es asignado en la creacion del jugador?¿
+  var property limitePuntaje //= 50//PUNTAJE BASE, a cambiar porque es asignado en la creacion del jugador?¿
   var property terminoRonda = false
   var property position
   var property numero
   const tablero
   const marcador
-  var property avatar   
+  var property avatar
+  const selector
+
+  method selector() = selector   
 
   method puntaje() = puntaje
 

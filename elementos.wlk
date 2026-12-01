@@ -11,8 +11,8 @@ class Celda {
     method image() = "numero-" + numero + ".png"
 
     method mostrar() {
-        game.addVisual(new BordeCelda(position = position))
         game.addVisual(self)
+        game.addVisual(new BordeCelda(position = position))
     }
 
     method alternarEstado() {
@@ -96,25 +96,35 @@ object dados {
     }
 }
 
-object selectorCeldas {
-    var property position = game.at(1,5)
+class Selector {
+    //var property position = game.at(1,5)
     var property numero = 1
+    const tablero
+    const nroColor
 
-    method image() = "selector-rojo.png"
+    method image() = "selector-" + nroColor +".png"
+
+    method position() {
+      return tablero.posicionSelector(numero)
+    }
 
     method numeroSeleccionado() = numero
+
+    method reiniciarN() {
+      numero = 1
+    }
 
 // == Movimiento ==
     method moverDerecha() {
         self.validarMoverDerecha()
         numero = numero + 1
-        position = position.right(1)
+        //position = position.right(1)
     }
 
     method moverIzquierda() {
         self.validarMoverIzquierda()
         numero = numero - 1
-        position = position.left(1)
+        //position = position.left(1)
     }
 
     method validarMoverDerecha() {

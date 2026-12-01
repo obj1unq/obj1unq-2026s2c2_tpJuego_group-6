@@ -8,7 +8,7 @@ import fondos.*
 import config.*
 
 object elPreso {
-    var property estado = inicio // "INICIO", "SELECCION_JUGADORES", "SELECCION_AVARES", "SELECCION_PUNTAJE", "JUGANDO"
+    var property estado = inicio // "INICIO", "SELECCION_JUGADORES", "SELECCION_AVATARES", "SELECCION_PUNTAJE", "JUGANDO"
 
     const property jugadores = []
     var indiceTurno = 0
@@ -26,6 +26,7 @@ object elPreso {
     const property marcadorGanador = new Marcador(x = 8, y = 3)
     const posicionesTableros = [game.at(1,3), game.at(1,5), game.at(1,7), game.at(1,9)]
     const posicionesJugadores = [game.at(10, 3), game.at(10, 5), game.at(10, 7), game.at(10, 9)]
+
 
     method empezarJuego() {
       configuracion.configEscenario()
@@ -113,8 +114,8 @@ object elPreso {
       indiceAvatar = 0
       cantidadJugadoresSeleccionada = 2
       indicePuntaje = 0
-      puntajeLimiteSeleccionado = puntajesDisponibles.first()
-      selectorCeldas.position(game.at(1,5))
+      puntajeLimiteSeleccionado = 50
+      dados.estadoDado(habilitado) //habilita de nuevo el dado      
     }
 
     method incrementarJugadores() {
@@ -145,7 +146,6 @@ object elPreso {
         self.mostrarJugadores()
         estado = jugando
         dados.mostrar()
-        game.addVisual(selectorCeldas)
         game.addVisual(indicadorTurno)
         self.empezarRonda(jugadores)
     }
@@ -158,18 +158,22 @@ object elPreso {
       const pos = posicionesJugadores.get(indice - 1)
       const t = new Tablero(posicionInicial = posicionesTableros.get(indice - 1))
       const m = new Marcador(x = pos.x(), y = pos.y() - 1)
+      const s = new Selector(tablero = t, nroColor = indice)
       return new Jugador(numero = indice, position = pos, 
                          limitePuntaje = puntajeLimiteSeleccionado, 
-                         tablero = t ,marcador = m, avatar = avataresElegidos.get(indice-1))   
+                         tablero = t ,marcador = m, avatar = avataresElegidos.get(indice-1), selector = s)   
     }
 
     method mostrarJugadores() {
     jugadores.forEach({j =>
         game.addVisual(j)  // Muestra el sprite del jugador
         j.tablero().mostrar()
-        j.mostrarPuntaje() // Muestra su puntaje abajo
+        j.mostrarPuntaje()
+        game.addVisual(j.selector()) // Muestra su puntaje abajo
         })
     }
+
+    method selectorActual() = self.jugadorActual().selector()
 
     method tableros() = jugadores.map({j => j.tablero()}) //Muestra los tableros de cada jugador
 
@@ -201,7 +205,7 @@ object elPreso {
     }
 
     method reacomodarSelector() {
-        selectorCeldas.position(self.tableroActual().posicionSelector(selectorCeldas.numeroSeleccionado()))
+        jugadores.forEach({j => j.selector().reiniciarN()})
     }
 
     method pasarTurnoSinJugada() {
@@ -269,14 +273,14 @@ object elPreso {
       }
     }
 
-    method moverDerecha(selector) {
+    method moverDerecha() {
         //selector.moverDerecha()
-        estado.presionarDerecha(self, selector)
+        estado.presionarDerecha(self)
     }
 
-    method moverIzquierda(selector) {
+    method moverIzquierda() {
         //selector.moverIzquierda()
-        estado.presionarIzquierda(self, selector)
+        estado.presionarIzquierda(self)
     }
 
     method presionarArriba() {
@@ -287,8 +291,8 @@ object elPreso {
         estado.presionarAbajo(self)
     }
 
-    method presionarEspacio(selectorActual) {
-        estado.presionarEspacio(self, selectorActual)
+    method presionarEspacio() {
+        estado.presionarEspacio(self)
     }
 
     method presionarG() {
@@ -303,8 +307,8 @@ object elPreso {
         estado.levantarRejas(self)
     }
 
-    method elegirCelda(selectorActual) {
-        self.tableroActual().elegir(selectorActual.numeroSeleccionado(), dados.puntaje())
+    method elegirCelda() {
+        self.tableroActual().elegir(self.selectorActual().numeroSeleccionado(), dados.puntaje())
     }
 
     method tirarDados() {
