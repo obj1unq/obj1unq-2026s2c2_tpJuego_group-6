@@ -54,7 +54,7 @@ class Dado {
 object dados {
     const dado1 = new Dado(position = game.at(5,1))
     const dado2 = new Dado(position = game.at(6,1))
-    var estadoDado = habilitado //HABILITADO PARA TIRAR DADO Y DESHABILITADO CUANDO NO PUEDE TIRAR. CAMBIAR NOMBRES SI ES NECESARIO
+    var estadoDado = dadoDisponible //HABILITADO PARA TIRAR DADO Y DESHABILITADO CUANDO NO PUEDE TIRAR. CAMBIAR NOMBRES SI ES NECESARIO
 
     method estadoDado(_estadoDado) {
       estadoDado = _estadoDado
@@ -71,7 +71,7 @@ object dados {
 
     method tirar(){
         self.validarSipuedeTirarDados()
-        estadoDado = deshabilitado
+        estadoDado = dadoUsado
         dado1.tirar()
         dado2.tirar()
         self.mostrarResultado()
@@ -87,7 +87,7 @@ object dados {
 
     method habilitarJugadaDado() {
         estadoDado.habilitar(self)
-        estadoDado = habilitado
+        estadoDado = dadoDisponible
     }
     method mostrarResultado(){
         game.removeVisual(avisoTirarDados)
