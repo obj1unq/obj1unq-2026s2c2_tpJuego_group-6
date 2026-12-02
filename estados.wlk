@@ -252,8 +252,8 @@ object finPartida inherits EstadoJuego {
     override method siguienteEstado(juego) {
       juego.marcadorMenu().limpiar()
       game.clear()
-      juego.marcadorGanador().mostrar(ganadorVisual.ganador().numero())
       juego.avanzarEstado(self)
+      juego.marcadorGanador().mostrar(ganadorVisual.ganador().numero())
       //game.schedule(5000, {game.stop()})
     }
     override method presionar2(juego) {} //no hace nada

@@ -4,7 +4,7 @@ import elementos.*
 class Jugador {
   var puntaje = 0
   var property limitePuntaje
-  var property terminoRonda = false //CAMBIAR POR UN ESTADO?¿
+  var property estadoRonda = rondaEnProceso 
   var property position
   var property numero
   const tablero
@@ -12,7 +12,11 @@ class Jugador {
   var property avatar
   const selector
 
-  method estaEnJuego() = not terminoRonda
+  method terminoRonda() {
+    estadoRonda = rondaEnProceso
+  }
+
+  method estaEnJuego() =  not estadoRonda.rondaTerminada()
 
   method selector() = selector   
 
@@ -62,8 +66,18 @@ class Jugador {
     }
     tablero.deshabilitarJugada()
     dados.habilitarJugadaDado()
-    terminoRonda = true
+    estadoRonda = rondaTerminada
   }
 
   
 }
+
+object rondaEnProceso {
+  method rondaTerminada() = false
+}
+
+object rondaTerminada {
+  method rondaTerminada() = true
+}
+
+

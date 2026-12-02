@@ -197,12 +197,11 @@ class Ronda {
 
 
     method pasarTurno() {
-        if (self.hayJugadoresEnJuego()) { //AGREGAR UN VALIDAR LO ROMPE, NO SE PORQUE
+        if (self.hayJugadoresEnJuego()) { //AGREGAR UN VALIDAR LO ROMPE, arreglar despues
             indiceTurno = (indiceTurno + 1) % participantes.size()
             self.saltearQuienNoJuega()
             fase = esperandoTirada
             game.say(self.jugadorActual(), self.jugadorActual().indicarSuTurno()) //INDICA EN PANTALLA CUANDO ES EL TURNO DEL JUGADOR ACTUAL
-            participantes.forEach({p => p.selector().reiniciarN()})
         }
     } 
 

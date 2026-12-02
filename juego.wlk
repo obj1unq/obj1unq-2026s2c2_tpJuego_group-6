@@ -211,7 +211,7 @@ object elPreso {
     method empezarRonda(participantes) {
         self.tableros().forEach({ tablero => tablero.reiniciarCelda() })
         ronda = new Ronda(participantes = participantes)
-        jugadores.forEach({ jugador => jugador.terminoRonda(false) }) //CAMBIAR ESE FALSE
+        jugadores.forEach({ jugador => jugador.terminoRonda() })
         self.reacomodarSelector()
     }
 
