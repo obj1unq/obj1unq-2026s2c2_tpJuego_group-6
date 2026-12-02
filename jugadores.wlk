@@ -1,15 +1,18 @@
 import wollok.game.*
+import elementos.*
 
 class Jugador {
   var puntaje = 0
-  var property limitePuntaje //= 50//PUNTAJE BASE, a cambiar porque es asignado en la creacion del jugador?¿
-  var property terminoRonda = false
+  var property limitePuntaje
+  var property terminoRonda = false //CAMBIAR POR UN ESTADO?¿
   var property position
   var property numero
   const tablero
   const marcador
   var property avatar
   const selector
+
+  method estaEnJuego() = not terminoRonda
 
   method selector() = selector   
 
@@ -42,6 +45,24 @@ class Jugador {
 
   method indicarSuTurno() {
     return "Es tu turno jugador nro " + numero + ", toca G Para tirar los dados"
+  }
+
+  method tieneJugadaEnTablero() {
+    return tablero.hayJugadaPosible()
+  }
+
+  method confirmarJugadaTablero() {
+    tablero.confirmarJugada(self)
+  }
+
+  method terminarParticipacion() {
+    tablero.sumarPuntos(self)
+    if (tablero.cadaCeldaEstaCerrada()) {
+        self.restar10()
+    }
+    tablero.deshabilitarJugada()
+    dados.habilitarJugadaDado()
+    terminoRonda = true
   }
 
   
