@@ -197,29 +197,14 @@ class Ronda {
 
 
     method pasarTurno() {
-        if (self.hayJugadoresEnJuego()) {
+        if (self.hayJugadoresEnJuego()) { //AGREGAR UN VALIDAR LO ROMPE, NO SE PORQUE
             indiceTurno = (indiceTurno + 1) % participantes.size()
             self.saltearQuienNoJuega()
             fase = esperandoTirada
             game.say(self.jugadorActual(), self.jugadorActual().indicarSuTurno()) //INDICA EN PANTALLA CUANDO ES EL TURNO DEL JUGADOR ACTUAL
             participantes.forEach({p => p.selector().reiniciarN()})
         }
-    }
-
-    // method pasarTurno() {
-    //      self.validarSiHayJugadoresEnJuego()
-    //      indiceTurno = (indiceTurno + 1) % participantes.size()
-    //      self.saltearQuienNoJuega()
-    //      fase = esperandoTirada
-    //      game.say(self.jugadorActual(), self.jugadorActual().indicarSuTurno()) //INDICA EN PANTALLA CUANDO ES EL TURNO DEL JUGADOR ACTUAL
-    //      elPreso.reacomodarSelector()
-    // }
-
-    // method validarSiHayJugadoresEnJuego() {
-    //     if(not self.hayJugadoresEnJuego()) {
-    //         self.error("no hay jugadores en juego")
-    //     }
-    // } 
+    } 
 
     method saltearQuienNoJuega() {
         if (not self.jugadorActual().estaEnJuego()) {
@@ -291,5 +276,19 @@ object eligiendoJugada {
     }
 
     method tirarDados(ronda) {} 
-
 }
+
+// method pasarTurno() {
+    //      self.validarSiHayJugadoresEnJuego()
+    //      indiceTurno = (indiceTurno + 1) % participantes.size()
+    //      self.saltearQuienNoJuega()
+    //      fase = esperandoTirada
+    //      game.say(self.jugadorActual(), self.jugadorActual().indicarSuTurno()) //INDICA EN PANTALLA CUANDO ES EL TURNO DEL JUGADOR ACTUAL
+    //      participantes.forEach({p => p.selector().reiniciarN()})
+    // }
+
+    // method validarSiHayJugadoresEnJuego() {
+    //     if(not self.hayJugadoresEnJuego()) {
+    //         self.error("no hay jugadores en juego")
+    //     }
+    // }
