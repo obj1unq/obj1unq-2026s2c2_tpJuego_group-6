@@ -64,14 +64,14 @@ object celdaAbierta {
 //ESTADOS DEL DADO
 //-------------------------------------
 
-object habilitado {
+object dadoDisponible {
 
    method puedeTirar(){
     return true
    }
    method habilitar(dados){}
 }
-object deshabilitado {
+object dadoUsado {
 
    method puedeTirar(){
     return false
@@ -84,13 +84,13 @@ object deshabilitado {
 //-------------------------------------
 
 class EstadoJuego {
-
+    method visuales() = []
+    method limpiarVisuales() {self.visuales().forEach({v => game.removeVisual(v)})}
+    method mostrarVisuales() {self.visuales().forEach({v => game.addVisual(v)})}
     method siguienteEstado(juego) //abstracto
-    method mostrar() //abstracto
     method presionarEnter(juego){}
     method presionar1(juego){}
-    method presionar2(juego){}
-    method presionar3(juego) {juego.resetear()}
+    method presionar2(juego) {juego.resetear()}
     method presionarArriba(juego){}
     method presionarAbajo(juego){}
     method presionarDerecha(juego){}   //prefiero con arriba y abajo pero como quieras
@@ -101,53 +101,45 @@ class EstadoJuego {
 }
 
 object tutorialTeclas  inherits EstadoJuego{
-    override method siguienteEstado(juego){}//no hace nada
-    override method mostrar() {
-      game.removeVisual(tutorialDeTeclas)
-      game.addVisual(pantallaInicioVisual)
+    override method visuales() {
+      return [tutorialDeTeclas]
     }
+    
+    override method siguienteEstado(juego){}//no hace nada
   
-  override method presionar3(juego) {
-    juego.estado(inicio)
-    self.mostrar()
+  override method presionar1(juego) {
+    juego.avanzarEstado(inicio)
   }
 }
 object inicio inherits EstadoJuego {
+    override method visuales() {
+      return [pantallaInicioVisual]
+    }
+
     override method siguienteEstado(juego) {
-     self.mostrar()
-     juego.estado(seleccionJugadores)
+     juego.avanzarEstado(seleccionJugadores)
      juego.marcadorMenu().mostrar(juego.cantidadJugadoresSeleccionada())
    }
 
-   override method mostrar() {
-      game.removeVisual(pantallaInicioVisual)
-      game.addVisual(menuJugadoresVisual)
-   }
-
-   override method presionar1(juego) {
+   override method presionarEnter(juego) {
      self.siguienteEstado(juego)
    }
 
-  override method presionar2(juego) {
-    juego.estado(tutorialTeclas)
-    game.removeVisual(pantallaInicioVisual)
-    game.addVisual(tutorialDeTeclas)
+  override method presionar1(juego) {
+    juego.avanzarEstado(tutorialTeclas)
   }
 }
 
 object seleccionJugadores inherits EstadoJuego {
+    override method visuales() {
+      return [menuJugadoresVisual]
+    }
+    
     override method siguienteEstado(juego) {
-      self.mostrar()
       juego.marcadorMenu().limpiar()
       juego.iniciarSeleccionAvatar()
-      juego.estado(seleccionAvatares)
+      juego.avanzarEstado(seleccionAvatares)
       juego.marcadorMenu().mostrar(juego.jugadorEligiendo())
-   }
-
-   override method mostrar() {
-      game.removeVisual(menuJugadoresVisual)
-      game.addVisual(menuAvataresVisual)
-      game.addVisual(vistaAvatar)
    }
 
     method cantidadDeJugadoresAJugar(cantJugadores) = if (cantJugadores < 4) cantJugadores + 1 else cantJugadores
@@ -168,21 +160,20 @@ object seleccionJugadores inherits EstadoJuego {
 }
 
 object seleccionAvatares inherits EstadoJuego{ //COMPLETAR
+    override method visuales() {
+      return [menuAvataresVisual,vistaAvatar]
+    }
+    
     override method siguienteEstado(juego){
       juego.confirmarAvatar()
       if(juego.todosEligieronAvatar()){
-        self.mostrar()
-        juego.estado(seleccionPuntaje)
+        juego.avanzarEstado(seleccionPuntaje)
         juego.marcadorMenu().mostrar(juego.puntajeLimiteSeleccionado())
       } else {
         juego.marcadorMenu().mostrar(juego.jugadorEligiendo())
       }
     }
-    override method mostrar(){
-      game.removeVisual(menuAvataresVisual)
-      game.removeVisual(vistaAvatar)
-      game.addVisual(menuPuntajeVisual)
-    }
+
     override method presionarArriba(juego){juego.moverAvatar(1)}
     override method presionarAbajo(juego){juego.moverAvatar(-1)}
     
@@ -192,15 +183,13 @@ object seleccionAvatares inherits EstadoJuego{ //COMPLETAR
 }
 
 object seleccionPuntaje inherits EstadoJuego{
+    override method visuales() {
+      return [menuPuntajeVisual]
+    }
+    
     override method siguienteEstado(juego) {
-     self.mostrar()
-     juego.estado(jugando)
+     juego.avanzarEstado(jugando)
      juego.comenzarPartidaRealV2()
-   }
-
-   override method mostrar() {
-      game.removeVisual(menuPuntajeVisual)
-      game.addVisual(fondoVisual)
    }
 
     method siguientePuntaje(indiceP,puntajeD) = (indiceP + 1) % puntajeD.size()
@@ -222,15 +211,13 @@ object seleccionPuntaje inherits EstadoJuego{
 
 
 object jugando inherits EstadoJuego {
-
-    override method siguienteEstado(juego) {
-        self.mostrar()
-        juego.estado(self)
+    override method visuales() {
+      return [fondoVisual]
     }
 
-    override method mostrar() {
-        game.addVisual(fondoVisual)
-   }
+    override method siguienteEstado(juego) {
+        juego.avanzarEstado(self)
+    }
 
     override method presionarEspacio(juego) {
         juego.elegirCelda()
@@ -258,20 +245,17 @@ object jugando inherits EstadoJuego {
 }
 
 object finPartida inherits EstadoJuego { 
+    override method visuales() {
+      return [fondoFinPartida,ganadorVisual]
+    }
+    
     override method siguienteEstado(juego) {
       juego.marcadorMenu().limpiar()
       game.clear()
-      self.mostrar()
       juego.marcadorGanador().mostrar(ganadorVisual.ganador().numero())
       juego.estado(self)
       //game.schedule(5000, {game.stop()})
     }
-
-    override method mostrar() {
-      game.addVisual(fondoFinPartida)
-      game.addVisual(ganadorVisual)
-    }
-
-    override method presionar3(juego) {} //no hace nada
+    override method presionar2(juego) {} //no hace nada
 }
 

@@ -85,8 +85,10 @@ object elPreso {
       estado.presionarEnter(self)
     }
 
-    method avanzarEstado() {
-      estado.siguienteEstado(self)
+    method avanzarEstado(_estado) {
+       estado.limpiarVisuales()
+       estado = _estado
+       estado.mostrarVisuales()
     }
 
     method presionar1() {
@@ -95,10 +97,6 @@ object elPreso {
 
     method presionar2() {
       estado.presionar2(self)
-    }
-
-    method presionar3() {
-      estado.presionar3(self)
     }
 
     method resetear() {
@@ -120,7 +118,7 @@ object elPreso {
       cantidadJugadoresSeleccionada = 2
       indicePuntaje = 0
       puntajeLimiteSeleccionado = 50
-      dados.estadoDado(habilitado) //habilita de nuevo el dado      
+      dados.estadoDado(dadoDisponible) //habilita de nuevo el dado      
     }
 
     method incrementarJugadores() {

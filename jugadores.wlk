@@ -39,7 +39,7 @@ class Jugador {
   
   method estaEliminado() = puntaje >= limitePuntaje
   
-  method image() = "amongus-" + avatar + ".png"
+  method image() = "avatar-" + avatar + ".png"
   
   method tablero() = tablero
 
