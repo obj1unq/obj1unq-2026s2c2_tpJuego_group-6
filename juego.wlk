@@ -10,7 +10,7 @@ import config.*
 object elPreso {
     var property estado = inicio // "INICIO", "SELECCION_JUGADORES", "SELECCION_AVATARES", "SELECCION_PUNTAJE", "JUGANDO"
     var ronda = null
-    
+
     const property jugadores = []
     var participantesRonda = []
 

@@ -107,7 +107,7 @@ object tutorialTeclas  inherits EstadoJuego{
     
     override method siguienteEstado(juego){}//no hace nada
   
-  override method presionar1(juego) {
+  override method presionar2(juego) {
     juego.avanzarEstado(inicio)
   }
 }
@@ -253,7 +253,7 @@ object finPartida inherits EstadoJuego {
       juego.marcadorMenu().limpiar()
       game.clear()
       juego.marcadorGanador().mostrar(ganadorVisual.ganador().numero())
-      juego.estado(self)
+      juego.avanzarEstado(self)
       //game.schedule(5000, {game.stop()})
     }
     override method presionar2(juego) {} //no hace nada

@@ -15,7 +15,6 @@ object configuracion {
         keyboard.up().onPressDo({ juego.presionarArriba() })
         keyboard.down().onPressDo({ juego.presionarAbajo() })
 
-      //   keyboard.num(1).onPressDo({juego.presionar1()}) //para iniciar el juego
         keyboard.num(1).onPressDo({juego.presionar1()}) //para instrucciones de las teclas
         keyboard.num(2).onPressDo({juego.presionar2()}) //volver al menu
   
