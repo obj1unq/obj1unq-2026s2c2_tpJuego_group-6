@@ -76,7 +76,8 @@ object dadoUsado {
    method puedeTirar(){
     return false
    }
-   method habilitar(dados){dados.mostrarAviso()}
+  
+  method habilitar(dados){dados.mostrarAviso()}
 }
 
 //-------------------------------------

@@ -270,14 +270,16 @@ object elPreso {
 
     method tirarDados() {
         ronda.tirarDados()
-        if(not ronda.hayJugadoresEnJuego()){
-            self.terminarRonda()
-        }
+        self.evaluarFinRonda()
     }
 
     method confirmarJugada() {
         ronda.confirmarJugada()
-        if(not ronda.hayJugadoresEnJuego()){
+        self.evaluarFinRonda()
+    }
+
+    method evaluarFinRonda() {
+      if(not ronda.hayJugadoresEnJuego()){
             self.terminarRonda()
         }
     }

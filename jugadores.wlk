@@ -72,11 +72,11 @@ class Jugador {
   
 }
 
-object rondaEnProceso {
+object rondaEnProceso { //capaz el nombre no es tan feliz para el estado del jugador
   method rondaTerminada() = false
 }
 
-object rondaTerminada {
+object rondaTerminada { //capaz el nombre no es tan feliz para el estado del jugador
   method rondaTerminada() = true
 }
 

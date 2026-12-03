@@ -1,3 +1,4 @@
+import jugadores.*
 import estados.*
 import fondos.*
 import elementos.*
@@ -206,7 +207,7 @@ describe "Pasar de turno" {
 
     test "saltea a un jugador que ya termino su participacion" { //arreglar test
         const ronda = new Ronda(participantes = elPreso.jugadores())
-        elPreso.jugadores().get(1).terminoRonda(true)
+        elPreso.jugadores().get(1).estadoRonda(rondaTerminada)
 
         ronda.pasarTurno()
 
@@ -215,7 +216,7 @@ describe "Pasar de turno" {
 
     test "no cambia de turno si todos terminaron su participacion" { //arreglar test
         const ronda = new Ronda(participantes = elPreso.jugadores())
-        elPreso.jugadores().forEach({ jugador => jugador.terminoRonda(true) })
+        elPreso.jugadores().forEach({ jugador => jugador.estadoRonda(rondaTerminada) })
 
         ronda.pasarTurno()
 
