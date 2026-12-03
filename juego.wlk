@@ -25,13 +25,9 @@ object elPreso {
     const property marcadorMenu = new Marcador(x = 9, y = 7)
     const property marcadorGanador = new Marcador(x = 8, y = 3)
     
-    method posicionesTableros() {
-      return [game.at(1,3), game.at(1,5), game.at(1,7), game.at(1,9)]
-    }
+    method posicionesTableros() = [game.at(1,3), game.at(1,5), game.at(1,7), game.at(1,9)]
 
-    method posicionesJugadores() {
-      return [game.at(10, 3), game.at(10, 5), game.at(10, 7), game.at(10, 9)]
-    }
+    method posicionesJugadores() = [game.at(10, 3), game.at(10, 5), game.at(10, 7), game.at(10, 9)]
 
 
     method empezarJuego() {
@@ -39,6 +35,16 @@ object elPreso {
       configuracion.configControles()
       game.addVisual(pantallaInicioVisual)
       game.start()
+    }
+
+    method presionarEnter() { //AVANZA A LOS SIGUIENTE ESTADOS DEL JUEGO
+      estado.presionarEnter(self)
+    }
+
+    method avanzarEstado(_estado) {
+       estado.limpiarVisuales()
+       estado = _estado
+       estado.mostrarVisuales()
     }
 
     method cantidadJugadoresSeleccionada(_cantidadJugadoresSeleccionada) { //para caso test
@@ -61,12 +67,6 @@ object elPreso {
     
     method esAvatarElegido(avatar) = avataresElegidos.contains(avatar)
 
-    method validarAvatarLibre(avatar){
-        if(self.esAvatarElegido(avatar)){
-            self.error("Este avatar ya fue elegido")
-        }
-    }
-
     method moverAvatar(avatar){
         indiceAvatar = (indiceAvatar + avatar + avataresLibres.size()) % avataresLibres.size()
     }
@@ -79,25 +79,13 @@ object elPreso {
         indiceAvatar = 0
     }
 
+    method validarAvatarLibre(avatar){
+        if(self.esAvatarElegido(avatar)){
+            self.error("Este avatar ya fue elegido")
+        }
+    }
+
     method todosEligieronAvatar()= avataresElegidos.size() == cantidadJugadoresSeleccionada
-
-    method presionarEnter() { //AVANZA A LOS SIGUIENTE ESTADOS DEL JUEGO
-      estado.presionarEnter(self)
-    }
-
-    method avanzarEstado(_estado) {
-       estado.limpiarVisuales()
-       estado = _estado
-       estado.mostrarVisuales()
-    }
-
-    method presionar1() {
-      estado.presionar1(self)
-    }
-
-    method presionar2() {
-      estado.presionar2(self)
-    }
 
     method resetear() {
       marcadorMenu.limpiar()
@@ -118,7 +106,7 @@ object elPreso {
       cantidadJugadoresSeleccionada = 2
       indicePuntaje = 0
       puntajeLimiteSeleccionado = 50
-      dados.estadoDado(dadoDisponible) //habilita de nuevo el dado      
+      dados.estadoDado(dadoDisponible) //habilito de nuevo el dado      
     }
 
     method incrementarJugadores() {
@@ -180,8 +168,6 @@ object elPreso {
 
     method tableros() = jugadores.map({j => j.tablero()}) //Muestra los tableros de cada jugador
 
-    method tableroActual() = self.jugadorActual().tablero()
-
     method jugadorActual() = ronda.jugadorActual()
 
     method reacomodarSelector() {
@@ -228,6 +214,14 @@ object elPreso {
       }
     }
 
+    method presionar1() {
+      estado.presionar1(self)
+    }
+
+    method presionar2() {
+      estado.presionar2(self)
+    }
+
     method moverDerecha() {
         //selector.moverDerecha()
         estado.presionarDerecha(self)
@@ -258,10 +252,6 @@ object elPreso {
         estado.presionarDelete(self)
     }
 
-    method alterarRejasCeldas() {
-        estado.levantarRejas(self)
-    }
-
 
     method elegirCelda() {
         ronda.elegirCelda(self.selectorActual())
@@ -284,24 +274,7 @@ object elPreso {
         }
     }
 
-
     method cancelarJugada() {
         ronda.cancelarJugada()
-    }
-
-
-    method levantarRejas() {
-        self.validarSiPuedenLevantarRejas()
-        self.tableros().forEach({ tableroT => tableroT.levantarRejas() })
-    }
-
-    method validarSiPuedenLevantarRejas() {
-        if (!self.estanTodosLosTablerosCerrados()) {
-            self.error("todos los tableros no tienen sus celdas cerradas")
-        }
-    }
-
-    method estanTodosLosTablerosCerrados() {
-        return self.tableros().all({ tableroT => tableroT.cadaCeldaEstaCerrada() })
     }
 }

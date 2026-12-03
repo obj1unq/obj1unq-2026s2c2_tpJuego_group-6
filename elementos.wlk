@@ -20,10 +20,6 @@ class Celda {
         estado.mostrar(reja)
     }
 
-    method LevantarReja() {
-      self.alternarEstado()
-    }
-
     method esCeldaCerrada() = estado.tieneReja()
 
 }
@@ -54,7 +50,7 @@ class Dado {
 object dados {
     const dado1 = new Dado(position = game.at(5,1))
     const dado2 = new Dado(position = game.at(6,1))
-    var estadoDado = dadoDisponible //HABILITADO PARA TIRAR DADO Y DESHABILITADO CUANDO NO PUEDE TIRAR. CAMBIAR NOMBRES SI ES NECESARIO
+    var estadoDado = dadoDisponible //dadoDisponible PARA TIRAR DADO Y dadoUsado CUANDO NO PUEDE TIRAR. CAMBIAR NOMBRES SI ES NECESARIO
 
     method estadoDado(_estadoDado) {
       estadoDado = _estadoDado
@@ -97,16 +93,13 @@ object dados {
 }
 
 class Selector {
-    //var property position = game.at(1,5)
     var property numero = 1
     const tablero
     const nroColor
 
     method image() = "selector-" + nroColor +".png"
 
-    method position() {
-      return tablero.posicionSelector(numero)
-    }
+    method position() = tablero.posicionSelector(numero)
 
     method numeroSeleccionado() = numero
 
@@ -118,13 +111,11 @@ class Selector {
     method moverDerecha() {
         self.validarMoverDerecha()
         numero = numero + 1
-        //position = position.right(1)
     }
 
     method moverIzquierda() {
         self.validarMoverIzquierda()
         numero = numero - 1
-        //position = position.left(1)
     }
 
     method validarMoverDerecha() {
@@ -187,9 +178,7 @@ class Ronda {
 
     method participantes() = participantes 
 
-    method jugadorActual() {
-        return participantes.get(indiceTurno)
-    }
+    method jugadorActual() = participantes.get(indiceTurno)
 
     method jugadoresActivos() = participantes.filter({jugador => not jugador.estaEliminado()}) //borra a los jugadores que sobrepasaron el limite de puntos
 
@@ -217,7 +206,7 @@ class Ronda {
     }
 
     method elegirCelda(selector) {
-      fase.elegirCelda(self,selector)
+      fase.elegirCelda(self.jugadorActual(),selector)
     }
 
     method confirmarJugada() {
@@ -225,7 +214,7 @@ class Ronda {
     }
 
     method cancelarJugada() {
-      fase.cancelarJugada(self)
+      fase.cancelarJugada(self.jugadorActual())
     }
 
 
@@ -235,43 +224,36 @@ object esperandoTirada {
     method tirarDados(ronda) {
         const jugador = ronda.jugadorActual()
         dados.tirar()
-        jugador.tablero().habilitarJugada()
+        jugador.habilitarJugadaTablero() 
         if(jugador.tieneJugadaEnTablero()) {
             ronda.fase(eligiendoJugada)
         } else {
             jugador.terminarParticipacion()
             ronda.pasarTurno()
         }
-    } 
-
-    method elegirCelda(ronda,selector) {
-        const tablero = ronda.jugadorActual().tablero()
-        tablero.elegir(selector,dados.puntaje())
     }
+
+    method elegirCelda(jugador,selector){}
     method confirmarJugada(ronda) {}
-    method cancelarJugada(ronda) {}
+    method cancelarJugada(jugador) {}
 }
 
 object eligiendoJugada {
-
-    method elegirCelda(ronda,selector) {
-        const tablero = ronda.jugadorActual().tablero()
-        tablero.elegir(selector,dados.puntaje())
+    method elegirCelda(jugador,selector) {
+        jugador.elegirCeldasEnTablero(selector,dados.puntaje())
     }
 
     method confirmarJugada(ronda) {
       const jugador = ronda.jugadorActual()
       jugador.confirmarJugadaTablero()
-      if(jugador.tablero().yaNoHayJugadas()){ //yaNoHayJugadasEnTablero()
+      if(jugador.yaNoHayJugadasEnTablero()){
         jugador.terminarParticipacion()
       }
       ronda.pasarTurno()
     }
 
-    method cancelarJugada(ronda) {
-        const tablero = ronda.jugadorActual().tablero()
-        tablero.cancelarSeleccion()
-        tablero.habilitarJugada()
+    method cancelarJugada(jugador) {
+        jugador.cancelarJugadaDeTablero()
     }
 
     method tirarDados(ronda) {} 
@@ -283,7 +265,6 @@ object eligiendoJugada {
     //      self.saltearQuienNoJuega()
     //      fase = esperandoTirada
     //      game.say(self.jugadorActual(), self.jugadorActual().indicarSuTurno()) //INDICA EN PANTALLA CUANDO ES EL TURNO DEL JUGADOR ACTUAL
-    //      participantes.forEach({p => p.selector().reiniciarN()})
     // }
 
     // method validarSiHayJugadoresEnJuego() {

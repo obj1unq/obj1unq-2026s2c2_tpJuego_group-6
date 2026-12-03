@@ -4,7 +4,7 @@ import jugadores.*
 import estados.*
 import juego.*
 class Tablero {
-    var estadoEleccion = noElegido //elegido o noElegido, indica si se puede elegir algunas de las celdas. CAMBIAR SI ES NECESARIO
+    var estadoEleccion = tableroEligiendo //tableroEligiendo o tableroUsado, indica si se puede elegir algunas de las celdas o ninguna
     const posicionInicial
     const celdasElegidas = []
     const juego = elPreso
@@ -39,7 +39,7 @@ class Tablero {
     method celdasAbiertas() = celdas.filter({celda => not celda.esCeldaCerrada()})
 
     method deshabilitarJugada() {
-      estadoEleccion = noElegido
+      estadoEleccion = tableroUsado
     }
 
     method hayJugadaPosible() {
@@ -51,12 +51,12 @@ class Tablero {
     }
 
     method habilitarJugada() {
-        estadoEleccion = elegido
+        estadoEleccion = tableroEligiendo
     }
 
     method elegir(numeroS, puntaje){
-        const selector = numeroS //numeroC seria el numero en donde esta ubicado el selector en el tablero actual
-        const celda = celdas.get(selector.numeroSeleccionado() - 1) // puede romper capaz
+        const selector = numeroS //numeroS seria el numero de la celda en donde esta ubicado el selector en el tablero actual
+        const celda = celdas.get(selector.numeroSeleccionado() - 1) 
         self.validarPuedeElegir(celda)
         celda.alternarEstado()
         self.agregarCeldaElegida(celda)
@@ -125,17 +125,6 @@ class Tablero {
 
     method alternarCelda(numero) {
         celdas.get(numero - 1).alternarEstado()
-    }
-
-    method levantarRejas() {
-      self.validarSiLasCledasEstanCerradas()
-      celdas.forEach({celda => celda.LevantarReja()})
-    }
-
-    method validarSiLasCledasEstanCerradas() {
-        if(!self.cadaCeldaEstaCerrada()){
-            self.error("no estan cerradas todas las celdas")
-        } 
     }
 
     method cadaCeldaEstaCerrada() {
