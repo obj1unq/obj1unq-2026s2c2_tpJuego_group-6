@@ -5,23 +5,23 @@ import elementos.*
 //ESTADOS DEL TABLERO
 //-------------------------------------
 
-object elegido {
+object tableroEligiendo {
     method puedeElegir() {
       return true
     }
 
     method avanzarEstado(tableroT) {
-      tableroT.estadoEleccion(noElegido)
+      tableroT.estadoEleccion(tableroUsado)
     }
 }
 
-object noElegido {
+object tableroUsado {
     method puedeElegir() {
       return false
     }
 
     method avanzarEstado(tableroT) {
-      tableroT.estadoEleccion(elegido)
+      tableroT.estadoEleccion(tableroEligiendo)
     }
 } 
 
@@ -108,16 +108,16 @@ object tutorialTeclas  inherits EstadoJuego{
     
     override method siguienteEstado(juego){}//no hace nada
   
-  override method presionar2(juego) {
-    juego.avanzarEstado(inicio)
-  }
+    override method presionar2(juego) {
+      juego.avanzarEstado(inicio)
+    }
 }
 object inicio inherits EstadoJuego {
     override method visuales() {
       return [pantallaInicioVisual]
     }
 
-    override method siguienteEstado(juego) {
+   override method siguienteEstado(juego) {
      juego.avanzarEstado(seleccionJugadores)
      juego.marcadorMenu().mostrar(juego.cantidadJugadoresSeleccionada())
    }
@@ -126,9 +126,9 @@ object inicio inherits EstadoJuego {
      self.siguienteEstado(juego)
    }
 
-  override method presionar1(juego) {
-    juego.avanzarEstado(tutorialTeclas)
-  }
+   override method presionar1(juego) {
+     juego.avanzarEstado(tutorialTeclas)
+   }
 }
 
 object seleccionJugadores inherits EstadoJuego {
@@ -257,6 +257,7 @@ object finPartida inherits EstadoJuego {
       juego.marcadorGanador().mostrar(ganadorVisual.ganador().numero())
       //game.schedule(5000, {game.stop()})
     }
+
     override method presionar2(juego) {} //no hace nada
 }
 

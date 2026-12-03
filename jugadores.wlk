@@ -69,6 +69,21 @@ class Jugador {
     estadoRonda = rondaTerminada
   }
 
+  method habilitarJugadaTablero() {
+    tablero.habilitarJugada()
+  }
+
+  method yaNoHayJugadasEnTablero() = tablero.yaNoHayJugadas()
+
+  method elegirCeldasEnTablero(selectorJugador,puntajeDados) {
+    tablero.elegir(selectorJugador,puntajeDados)
+  }
+
+  method cancelarJugadaDeTablero() {
+    tablero.cancelarSeleccion()
+    tablero.habilitarJugada()
+  }
+
   
 }
 
