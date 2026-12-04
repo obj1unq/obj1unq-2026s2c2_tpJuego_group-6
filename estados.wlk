@@ -37,11 +37,15 @@ object celdaCerrada {
       return true
     }
 
-    method mostrar(reja) {
-      if(self.tieneReja()){
-        game.addVisual(reja)
-      }
+    method posicionReja(position) {
+      return position
     }
+
+    // method mostrar(reja) {
+    //   if(self.tieneReja()){
+    //     game.addVisual(reja)
+    //   }
+    // }
 }
 
 object celdaAbierta {
@@ -53,11 +57,15 @@ object celdaAbierta {
       return false
     }
 
-    method mostrar(reja) {
-      if(not self.tieneReja()){
-        game.removeVisual(reja)
-      }
+    method posicionReja(position) {
+      return position.up(1)
     }
+
+    // method mostrar(reja) {
+    //   if(not self.tieneReja()){
+    //     game.removeVisual(reja)
+    //   }
+    // }
 }
 
 //-------------------------------------

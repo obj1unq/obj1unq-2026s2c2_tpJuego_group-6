@@ -61,7 +61,7 @@ class Tablero {
         celda.alternarEstado()
         self.agregarCeldaElegida(celda)
         self.evaluarElegidas(puntaje)
-        self.mostrarVisualSelector(juego.selectorActual()) //CAMBIAR
+        //self.mostrarVisualSelector(juego.selectorActual()) //CAMBIAR
     }
 
     method mostrarVisualSelector(selector) {
@@ -121,6 +121,7 @@ class Tablero {
 
     method mostrar() {
         celdas.forEach { celda => celda.mostrar()}
+        //celdas.forEach({celda => celda.reja()})
     }
 
     method alternarCelda(numero) {

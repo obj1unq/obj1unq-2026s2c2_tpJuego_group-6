@@ -6,18 +6,19 @@ class Celda {
     var property position
     var property numero
     var property estado = celdaAbierta
-    const reja = new Reja(position = position)
+    const reja = new Reja(position = estado.posicionReja(position))
 
     method image() = "numero-" + numero + ".png"
 
     method mostrar() {
         game.addVisual(self)
         game.addVisual(new BordeCelda(position = position))
+        game.addVisual(reja)
     }
 
     method alternarEstado() {
         estado = estado.alternarEstado()
-        estado.mostrar(reja)
+        reja.position(estado.posicionReja(position))
     }
 
     method esCeldaCerrada() = estado.tieneReja()
