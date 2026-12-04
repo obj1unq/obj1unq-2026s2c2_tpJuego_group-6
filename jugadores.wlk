@@ -60,6 +60,7 @@ class Jugador {
   }
 
   method terminarParticipacion() {
+    if(not self.estaEnJuego()) {
     tablero.sumarPuntos(self)
     if (tablero.cadaCeldaEstaCerrada()) {
         self.restar10()
@@ -67,6 +68,7 @@ class Jugador {
     tablero.deshabilitarJugada()
     dados.habilitarJugadaDado()
     estadoRonda = rondaTerminada
+    }
   }
 
   method habilitarJugadaTablero() {

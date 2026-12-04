@@ -254,7 +254,7 @@ object elPreso {
 
 
     method elegirCelda() {
-        ronda.elegirCelda(self.selectorActual())
+        ronda.elegirCelda(self.selectorActual().numeroSeleccionado())
     }
 
 

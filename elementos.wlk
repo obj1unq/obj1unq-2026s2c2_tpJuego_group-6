@@ -187,13 +187,13 @@ class Ronda {
 
 
     method pasarTurno() {
-        if (self.hayJugadoresEnJuego()) { //AGREGAR UN VALIDAR LO ROMPE, arreglar despues
+        if (self.hayJugadoresEnJuego()) {
             indiceTurno = (indiceTurno + 1) % participantes.size()
             self.saltearQuienNoJuega()
             fase = esperandoTirada
             game.say(self.jugadorActual(), self.jugadorActual().indicarSuTurno()) //INDICA EN PANTALLA CUANDO ES EL TURNO DEL JUGADOR ACTUAL
         }
-    } 
+    }
 
     method saltearQuienNoJuega() {
         if (not self.jugadorActual().estaEnJuego()) {
@@ -206,8 +206,8 @@ class Ronda {
       fase.tirarDados(self)
     }
 
-    method elegirCelda(selector) {
-      fase.elegirCelda(self.jugadorActual(),selector)
+    method elegirCelda(numeroCelda) {
+      fase.elegirCelda(self.jugadorActual(),numeroCelda)
     }
 
     method confirmarJugada() {
@@ -234,14 +234,14 @@ object esperandoTirada {
         }
     }
 
-    method elegirCelda(jugador,selector){}
+    method elegirCelda(jugador,numeroCelda){}
     method confirmarJugada(ronda) {}
     method cancelarJugada(jugador) {}
 }
 
 object eligiendoJugada {
-    method elegirCelda(jugador,selector) {
-        jugador.elegirCeldasEnTablero(selector,dados.puntaje())
+    method elegirCelda(jugador,numeroCelda) {
+        jugador.elegirCeldasEnTablero(numeroCelda,dados.puntaje())
     }
 
     method confirmarJugada(ronda) {

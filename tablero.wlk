@@ -7,7 +7,7 @@ class Tablero {
     var estadoEleccion = tableroEligiendo //tableroEligiendo o tableroUsado, indica si se puede elegir algunas de las celdas o ninguna
     const posicionInicial
     const celdasElegidas = []
-    const juego = elPreso
+    // const juego = elPreso
 
     method estadoEleccion(_estadoEleccion) {
       estadoEleccion = _estadoEleccion
@@ -54,20 +54,18 @@ class Tablero {
         estadoEleccion = tableroEligiendo
     }
 
-    method elegir(numeroS, puntaje){
-        const selector = numeroS //numeroS seria el numero de la celda en donde esta ubicado el selector en el tablero actual
-        const celda = celdas.get(selector.numeroSeleccionado() - 1) 
+    method elegir(numeroCelda, puntaje){
+        const celda = celdas.get(numeroCelda - 1) 
         self.validarPuedeElegir(celda)
         celda.alternarEstado()
-        self.agregarCeldaElegida(celda)
+        celdasElegidas.add(celda)
         self.evaluarElegidas(puntaje)
-        //self.mostrarVisualSelector(juego.selectorActual()) //CAMBIAR
     }
 
-    method mostrarVisualSelector(selector) {
-        game.removeVisual(selector)         
-        game.addVisual(selector)            
-    }
+    // method mostrarVisualSelector(selector) {
+    //     game.removeVisual(selector)         
+    //     game.addVisual(selector)            
+    // }
 
     method validarPuedeElegir(celda) {
         if(not estadoEleccion.puedeElegir() or celda.esCeldaCerrada() or celdasElegidas.size() >= 2){
@@ -75,13 +73,8 @@ class Tablero {
         }
     }
 
-    method agregarCeldaElegida(celda) {
-      celdasElegidas.add(celda)
-    }
-
     method evaluarElegidas(puntaje){
-        self.mostrarVisualSelector(juego.selectorActual()) //CAMBIAR
-        self.validarEvaluarElegidas(self.sumaElegidas(),puntaje) //revisar porque con la validacion tapa el borde rojo de la celda al sacar el mostrarVisualSelector
+        self.validarEvaluarElegidas(self.sumaElegidas(),puntaje)
         celdasElegidas.forEach({celda => celda.alternarEstado()})
         celdasElegidas.clear()
         estadoEleccion.avanzarEstado(self)              
@@ -120,8 +113,7 @@ class Tablero {
     }
 
     method mostrar() {
-        celdas.forEach { celda => celda.mostrar()}
-        //celdas.forEach({celda => celda.reja()})
+        celdas.forEach({celda => celda.mostrar()})
     }
 
     method alternarCelda(numero) {
