@@ -5,7 +5,6 @@ class Fondo {
     method image()
 }
 object pantallaInicioVisual inherits Fondo{
-    //override method image() = "pantalla-inicio.png"
     override method image() = "fondoInicio.png"
 }
 
@@ -35,7 +34,7 @@ object fondoFinPartida inherits Fondo {
 
 object indicadorTurno {
     method position() {
-        // Se ubica un casillero arriba del jugador que tiene el turno actual
+        // Se ubica un casillero a la derecha del jugador que tiene el turno actual
         return elPreso.jugadorActual().position().right(1)
     }
     method image() = "indicador-turno2.png"

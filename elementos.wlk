@@ -259,17 +259,3 @@ object eligiendoJugada {
 
     method tirarDados(ronda) {} 
 }
-
-// method pasarTurno() {
-    //      self.validarSiHayJugadoresEnJuego()
-    //      indiceTurno = (indiceTurno + 1) % participantes.size()
-    //      self.saltearQuienNoJuega()
-    //      fase = esperandoTirada
-    //      game.say(self.jugadorActual(), self.jugadorActual().indicarSuTurno()) //INDICA EN PANTALLA CUANDO ES EL TURNO DEL JUGADOR ACTUAL
-    // }
-
-    // method validarSiHayJugadoresEnJuego() {
-    //     if(not self.hayJugadoresEnJuego()) {
-    //         self.error("no hay jugadores en juego")
-    //     }
-    // }
