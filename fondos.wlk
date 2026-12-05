@@ -1,36 +1,36 @@
 import juego.*
 
 class Fondo {
-    var property position = game.at(-1, 0)
+    var property position = game.at(0, 0)
     method image()
 }
 object pantallaInicioVisual inherits Fondo{
     //override method image() = "pantalla-inicio.png"
-    override method image() = "fondoinicio2.png"
+    override method image() = "fondoInicio.png"
 }
 
 object menuJugadoresVisual inherits Fondo {
-    override method image() = "menuVisualJugadores.png"
+    override method image() = "fondoSeleccionJugadores.png"
 }
 
 object menuAvataresVisual inherits Fondo {
-    override method image() = "menuVisualAvatares.png"
+    override method image() = "fondoSeleccionAvatares.png"
 }
 
 object menuPuntajeVisual inherits Fondo {
-    override method image() = "menuVisualPuntaje.png"
+    override method image() = "fondoSeleccionPuntaje.png"
 }
 
 object fondoVisual inherits Fondo {
-    override method image() = "prisionfondo.png"
+    override method image() = "fondoVisual2.png"
 }
 
 object tutorialDeTeclas inherits Fondo {
-    override method image() = "teclasTutorial.png"
+    override method image() = "fondoTutorialTeclas2.png"
 }
 
 object fondoFinPartida inherits Fondo {
-    override method image() = "fondoGanador.png"
+    override method image() = "fondoGanador3.png"
 }
 
 object indicadorTurno {
@@ -43,12 +43,12 @@ object indicadorTurno {
 
 object vistaAvatar {
   const juego = elPreso
-  var property position = game.at(7,4)
+  var property position = game.at(5,6)
   method image() = "avatarGrande-" + juego.avatarEnSeleccion() + ".png"
 }
 
 object ganadorVisual {
-    var property position = game.at(6,4)
+    var property position = game.at(5,7)
     var property ganador = null
 
     method image() = "avatarGrande-" + ganador.avatar() + ".png"

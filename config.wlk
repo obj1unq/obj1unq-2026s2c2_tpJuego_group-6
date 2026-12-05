@@ -4,8 +4,8 @@ object configuracion {
     const juego = elPreso
     method configEscenario() {
         game.title("El Preso")
-        game.height(11)
-        game.width(14)
+        game.height(15) //altura 15 x 64 = 960
+        game.width(13) //ancho 13 x 64 = 832
         game.cellSize(64)
   }
   

@@ -148,7 +148,7 @@ object seleccionJugadores inherits EstadoJuego {
       juego.marcadorMenu().limpiar()
       juego.iniciarSeleccionAvatar()
       juego.avanzarEstado(seleccionAvatares)
-      juego.marcadorMenu().mostrar(juego.jugadorEligiendo())
+      //juego.marcadorMenu().mostrar(juego.jugadorEligiendo())
    }
 
     method cantidadDeJugadoresAJugar(cantJugadores) = if (cantJugadores < 4) cantJugadores + 1 else cantJugadores
@@ -178,9 +178,9 @@ object seleccionAvatares inherits EstadoJuego{ //COMPLETAR
       if(juego.todosEligieronAvatar()){
         juego.avanzarEstado(seleccionPuntaje)
         juego.marcadorMenu().mostrar(juego.puntajeLimiteSeleccionado())
-      } else {
-        juego.marcadorMenu().mostrar(juego.jugadorEligiendo())
-      }
+      } //else {
+        // juego.marcadorMenu().mostrar(juego.jugadorEligiendo())
+        // }
     }
 
     override method presionarArriba(juego){juego.moverAvatar(1)}

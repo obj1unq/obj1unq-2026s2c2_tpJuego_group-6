@@ -7,7 +7,6 @@ class Tablero {
     var estadoEleccion = tableroEligiendo //tableroEligiendo o tableroUsado, indica si se puede elegir algunas de las celdas o ninguna
     const posicionInicial
     const celdasElegidas = []
-    // const juego = elPreso
 
     method estadoEleccion(_estadoEleccion) {
       estadoEleccion = _estadoEleccion
@@ -61,11 +60,6 @@ class Tablero {
         celdasElegidas.add(celda)
         self.evaluarElegidas(puntaje)
     }
-
-    // method mostrarVisualSelector(selector) {
-    //     game.removeVisual(selector)         
-    //     game.addVisual(selector)            
-    // }
 
     method validarPuedeElegir(celda) {
         if(not estadoEleccion.puedeElegir() or celda.esCeldaCerrada() or celdasElegidas.size() >= 2){
