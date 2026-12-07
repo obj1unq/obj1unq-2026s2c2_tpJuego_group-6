@@ -2,30 +2,6 @@ import fondos.*
 import elementos.*
 
 //-------------------------------------
-//ESTADOS DEL TABLERO
-//-------------------------------------
-
-object tableroEligiendo {
-    method puedeElegir() {
-      return true
-    }
-
-    method avanzarEstado(tableroT) {
-      tableroT.estadoEleccion(tableroUsado)
-    }
-}
-
-object tableroUsado {
-    method puedeElegir() {
-      return false
-    }
-
-    method avanzarEstado(tableroT) {
-      tableroT.estadoEleccion(tableroEligiendo)
-    }
-} 
-
-//-------------------------------------
 //ESTADOS DE LA CELDA
 //-------------------------------------
 object celdaCerrada {
@@ -40,12 +16,6 @@ object celdaCerrada {
     method posicionReja(position) {
       return position
     }
-
-    // method mostrar(reja) {
-    //   if(self.tieneReja()){
-    //     game.addVisual(reja)
-    //   }
-    // }
 }
 
 object celdaAbierta {
@@ -60,12 +30,6 @@ object celdaAbierta {
     method posicionReja(position) {
       return position.up(1)
     }
-
-    // method mostrar(reja) {
-    //   if(not self.tieneReja()){
-    //     game.removeVisual(reja)
-    //   }
-    // }
 }
 
 //-------------------------------------

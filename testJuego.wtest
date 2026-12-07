@@ -105,6 +105,7 @@ describe "estados del ElPreso" {
 
     test "avanzar con enter desde inicio y entra a los siguientes estados" {
         game.clear()
+        reproductor.reproducirCancion("inicio.mp3")
         elPreso.estado(inicio)
 
         elPreso.presionarEnter()
@@ -177,6 +178,7 @@ describe "estados del ElPreso" {
 describe "Pasar de turno" {
     method initialize() {
         game.clear()
+        reproductor.reproducirCancion("inicio.mp3")
         elPreso.jugadores().clear()
         elPreso.tableros().clear()
         elPreso.estado(inicio)

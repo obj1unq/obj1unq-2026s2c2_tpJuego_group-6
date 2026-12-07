@@ -4,13 +4,9 @@ import jugadores.*
 import estados.*
 import juego.*
 class Tablero {
-    var estadoEleccion = tableroEligiendo //tableroEligiendo o tableroUsado, indica si se puede elegir algunas de las celdas o ninguna
     const posicionInicial
     const celdasElegidas = []
-
-    method estadoEleccion(_estadoEleccion) {
-      estadoEleccion = _estadoEleccion
-    }
+    const reproductorMusica = reproductor
 
     const celdas = (1..9).map { numero =>
         new Celda(
@@ -37,10 +33,6 @@ class Tablero {
 
     method celdasAbiertas() = celdas.filter({celda => not celda.esCeldaCerrada()})
 
-    method deshabilitarJugada() {
-      estadoEleccion = tableroUsado
-    }
-
     method hayJugadaPosible() {
       return self.hayUnaCeldaPosible() or self.hayDosCeldasPosible() or not self.esCelda1()
     }
@@ -49,20 +41,17 @@ class Tablero {
       return celdas.any({celda => celda.numero() == 1})
     }
 
-    method habilitarJugada() {
-        estadoEleccion = tableroEligiendo
-    }
-
     method elegir(numeroCelda, puntaje){
         const celda = celdas.get(numeroCelda - 1) 
-        self.validarPuedeElegir(celda)
+        self.validarPuedeElegir(celda,puntaje)
         celda.alternarEstado()
         celdasElegidas.add(celda)
         self.evaluarElegidas(puntaje)
     }
 
-    method validarPuedeElegir(celda) {
-        if(not estadoEleccion.puedeElegir() or celda.esCeldaCerrada() or celdasElegidas.size() >= 2){
+    method validarPuedeElegir(celda,puntaje) {
+        if(celda.esCeldaCerrada() or celdasElegidas.size() >= 2 or self.sumaElegidas() + celda.numero() > puntaje){
+            reproductorMusica.reproducirCancion("efectoerror2.mp3")
             self.error("no puede elegir la celda")
         }
     }
@@ -70,8 +59,7 @@ class Tablero {
     method evaluarElegidas(puntaje){
         self.validarEvaluarElegidas(self.sumaElegidas(),puntaje)
         celdasElegidas.forEach({celda => celda.alternarEstado()})
-        celdasElegidas.clear()
-        estadoEleccion.avanzarEstado(self)              
+        celdasElegidas.clear()             
     }
 
 
@@ -83,6 +71,7 @@ class Tablero {
 
     method validarPuedeConfirmar() {
        if (self.sumaElegidas() != dados.puntaje()) {
+           reproductorMusica.reproducirCancion("efectoerror2.mp3")
            self.error("La suma de las celdas elegidas no coincide con el puntaje obtenido")
        }
     }
@@ -90,7 +79,6 @@ class Tablero {
     method confirmarJugada(jugador) {
         self.validarPuedeConfirmar()
         celdasElegidas.clear()
-        estadoEleccion.avanzarEstado(self)
         dados.habilitarJugadaDado()
     }
 

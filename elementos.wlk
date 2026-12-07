@@ -6,6 +6,7 @@ class Celda {
     var property position
     var property numero
     var property estado = celdaAbierta
+    const reproductorSonido = reproductor
     const reja = new Reja(position = estado.posicionReja(position))
 
     method image() = "numero-" + numero + ".png"
@@ -19,6 +20,7 @@ class Celda {
     method alternarEstado() {
         estado = estado.alternarEstado()
         reja.position(estado.posicionReja(position))
+        reproductorSonido.reproducirSonido("celda.mp3")
     }
 
     method esCeldaCerrada() = estado.tieneReja()
@@ -225,7 +227,7 @@ object esperandoTirada {
     method tirarDados(ronda) {
         const jugador = ronda.jugadorActual()
         dados.tirar()
-        jugador.habilitarJugadaTablero() 
+        // jugador.habilitarJugadaTablero() 
         if(jugador.tieneJugadaEnTablero()) {
             ronda.fase(eligiendoJugada)
         } else {
@@ -258,4 +260,23 @@ object eligiendoJugada {
     }
 
     method tirarDados(ronda) {} 
+}
+
+object reproductor{
+    var cancionActual = null
+    
+    method reproducirCancion(cancion){
+        cancionActual = game.sound(cancion)
+        cancionActual.shouldLoop(false)
+        cancionActual.volume(0.5)
+        cancionActual.play()
+    }
+
+    method detenerCancion(){
+        cancionActual.stop()
+    }
+
+    method reproducirSonido(sonido){
+        game.sound(sonido).play()
+    }
 }

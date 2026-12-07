@@ -10,6 +10,7 @@ import config.*
 object elPreso {
     var property estado = inicio // "INICIO", "SELECCION_JUGADORES", "SELECCION_AVATARES", "SELECCION_PUNTAJE", "JUGANDO"
     var ronda = null
+    const reproductorMusica = reproductor
 
     const property jugadores = []
     var participantesRonda = []
@@ -34,6 +35,7 @@ object elPreso {
       configuracion.configEscenario()
       configuracion.configControles()
       game.addVisual(pantallaInicioVisual)
+      reproductorMusica.reproducirCancion("inicio.mp3")
       game.start()
     }
 
@@ -132,6 +134,7 @@ object elPreso {
     }
 
     method comenzarPartidaRealV2() {
+        reproductorMusica.detenerCancion()
         marcadorMenu.limpiar()
         self.crearJugadores()
         self.mostrarJugadores()
@@ -223,12 +226,10 @@ object elPreso {
     }
 
     method moverDerecha() {
-        //selector.moverDerecha()
         estado.presionarDerecha(self)
     }
 
     method moverIzquierda() {
-        //selector.moverIzquierda()
         estado.presionarIzquierda(self)
     }
 
