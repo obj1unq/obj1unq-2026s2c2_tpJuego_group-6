@@ -161,7 +161,7 @@ object elPreso {
     method mostrarJugadores() {
     jugadores.forEach({j =>
         game.addVisual(j)  // Muestra el sprite del jugador
-        j.tablero().mostrar()
+        j.mostrarTablero()
         j.mostrarPuntaje()
         game.addVisual(j.selector()) // Muestra su puntaje abajo
         })

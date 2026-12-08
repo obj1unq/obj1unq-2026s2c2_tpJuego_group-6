@@ -2,6 +2,18 @@ import fondos.*
 import elementos.*
 
 //-------------------------------------
+//ESTADOS DEL JUGADOR
+//-------------------------------------
+
+object rondaEnProceso {
+  method rondaTerminada() = false
+}
+
+object rondaTerminada {
+  method rondaTerminada() = true
+}
+
+//-------------------------------------
 //ESTADOS DE LA CELDA
 //-------------------------------------
 object celdaCerrada {
@@ -113,7 +125,6 @@ object seleccionJugadores inherits EstadoJuego {
       juego.marcadorMenu().limpiar()
       juego.iniciarSeleccionAvatar()
       juego.avanzarEstado(seleccionAvatares)
-      //juego.marcadorMenu().mostrar(juego.jugadorEligiendo())
    }
 
     method cantidadDeJugadoresAJugar(cantJugadores) = if (cantJugadores < 4) cantJugadores + 1 else cantJugadores
@@ -143,9 +154,7 @@ object seleccionAvatares inherits EstadoJuego{ //COMPLETAR
       if(juego.todosEligieronAvatar()){
         juego.avanzarEstado(seleccionPuntaje)
         juego.marcadorMenu().mostrar(juego.puntajeLimiteSeleccionado())
-      } //else {
-        // juego.marcadorMenu().mostrar(juego.jugadorEligiendo())
-        // }
+      }
     }
 
     override method presionarArriba(juego){juego.moverAvatar(1)}
@@ -228,7 +237,7 @@ object finPartida inherits EstadoJuego {
       game.clear()
       juego.avanzarEstado(self)
       juego.marcadorGanador().mostrar(ganadorVisual.ganador().numero())
-      //game.schedule(5000, {game.stop()})
+      game.schedule(5000, {game.start()})
     }
 
     override method presionar2(juego) {} //no hace nada

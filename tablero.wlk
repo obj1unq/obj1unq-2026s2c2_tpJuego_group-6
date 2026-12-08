@@ -6,7 +6,7 @@ import juego.*
 class Tablero {
     const posicionInicial
     const celdasElegidas = []
-    const reproductorMusica = reproductor
+    const reproductorSonido = reproductor
 
     const celdas = (1..9).map { numero =>
         new Celda(
@@ -51,7 +51,7 @@ class Tablero {
 
     method validarPuedeElegir(celda,puntaje) {
         if(celda.esCeldaCerrada() or celdasElegidas.size() >= 2 or self.sumaElegidas() + celda.numero() > puntaje){
-            reproductorMusica.reproducirCancion("efectoerror2.mp3")
+            reproductorSonido.reproducirSonido("efectoerror2.mp3")
             self.error("no puede elegir la celda")
         }
     }
@@ -71,7 +71,7 @@ class Tablero {
 
     method validarPuedeConfirmar() {
        if (self.sumaElegidas() != dados.puntaje()) {
-           reproductorMusica.reproducirCancion("efectoerror2.mp3")
+           reproductorSonido.reproducirSonido("efectoerror2.mp3")
            self.error("La suma de las celdas elegidas no coincide con el puntaje obtenido")
        }
     }

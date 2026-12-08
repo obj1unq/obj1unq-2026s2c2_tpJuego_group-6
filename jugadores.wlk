@@ -1,5 +1,6 @@
 import wollok.game.*
 import elementos.*
+import estados.*
 
 class Jugador {
   var puntaje = 0
@@ -11,6 +12,8 @@ class Jugador {
   const marcador
   var property avatar
   const selector
+
+  method mostrarTablero() = tablero.mostrar()
 
   method terminoRonda() {
     estadoRonda = rondaEnProceso
@@ -77,14 +80,6 @@ class Jugador {
   method cancelarJugadaDeTablero() {
     tablero.cancelarSeleccion()
   }
-}
-
-object rondaEnProceso { //capaz el nombre no es tan feliz para el estado del jugador
-  method rondaTerminada() = false
-}
-
-object rondaTerminada { //capaz el nombre no es tan feliz para el estado del jugador
-  method rondaTerminada() = true
 }
 
 

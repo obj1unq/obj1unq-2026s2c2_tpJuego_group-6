@@ -262,6 +262,11 @@ object eligiendoJugada {
     method tirarDados(ronda) {} 
 }
 
+//-------------------------------------
+//REPRODUCTOR
+//-------------------------------------
+
+
 object reproductor{
     var cancionActual = null
     
