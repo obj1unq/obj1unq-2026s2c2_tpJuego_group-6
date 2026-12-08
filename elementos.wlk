@@ -6,18 +6,21 @@ class Celda {
     var property position
     var property numero
     var property estado = celdaAbierta
-    const reja = new Reja(position = position)
+    const reproductorSonido = reproductor
+    const reja = new Reja(position = estado.posicionReja(position))
 
     method image() = "numero-" + numero + ".png"
 
     method mostrar() {
         game.addVisual(self)
         game.addVisual(new BordeCelda(position = position))
+        game.addVisual(reja)
     }
 
     method alternarEstado() {
         estado = estado.alternarEstado()
-        estado.mostrar(reja)
+        reja.position(estado.posicionReja(position))
+        reproductorSonido.reproducirSonido("celda.mp3")
     }
 
     method esCeldaCerrada() = estado.tieneReja()
@@ -33,7 +36,7 @@ class BordeCelda {
 class Reja {
     var property position 
 
-    method image() = "reja-cerrada.png"
+    method image() = "reja-cerrada3.png"
 }
 
 class Dado {
@@ -186,13 +189,13 @@ class Ronda {
 
 
     method pasarTurno() {
-        if (self.hayJugadoresEnJuego()) { //AGREGAR UN VALIDAR LO ROMPE, arreglar despues
+        if (self.hayJugadoresEnJuego()) {
             indiceTurno = (indiceTurno + 1) % participantes.size()
             self.saltearQuienNoJuega()
             fase = esperandoTirada
             game.say(self.jugadorActual(), self.jugadorActual().indicarSuTurno()) //INDICA EN PANTALLA CUANDO ES EL TURNO DEL JUGADOR ACTUAL
         }
-    } 
+    }
 
     method saltearQuienNoJuega() {
         if (not self.jugadorActual().estaEnJuego()) {
@@ -205,8 +208,8 @@ class Ronda {
       fase.tirarDados(self)
     }
 
-    method elegirCelda(selector) {
-      fase.elegirCelda(self.jugadorActual(),selector)
+    method elegirCelda(numeroCelda) {
+      fase.elegirCelda(self.jugadorActual(),numeroCelda)
     }
 
     method confirmarJugada() {
@@ -224,7 +227,7 @@ object esperandoTirada {
     method tirarDados(ronda) {
         const jugador = ronda.jugadorActual()
         dados.tirar()
-        jugador.habilitarJugadaTablero() 
+        // jugador.habilitarJugadaTablero() 
         if(jugador.tieneJugadaEnTablero()) {
             ronda.fase(eligiendoJugada)
         } else {
@@ -233,14 +236,14 @@ object esperandoTirada {
         }
     }
 
-    method elegirCelda(jugador,selector){}
+    method elegirCelda(jugador,numeroCelda){}
     method confirmarJugada(ronda) {}
     method cancelarJugada(jugador) {}
 }
 
 object eligiendoJugada {
-    method elegirCelda(jugador,selector) {
-        jugador.elegirCeldasEnTablero(selector,dados.puntaje())
+    method elegirCelda(jugador,numeroCelda) {
+        jugador.elegirCeldasEnTablero(numeroCelda,dados.puntaje())
     }
 
     method confirmarJugada(ronda) {
@@ -259,16 +262,26 @@ object eligiendoJugada {
     method tirarDados(ronda) {} 
 }
 
-// method pasarTurno() {
-    //      self.validarSiHayJugadoresEnJuego()
-    //      indiceTurno = (indiceTurno + 1) % participantes.size()
-    //      self.saltearQuienNoJuega()
-    //      fase = esperandoTirada
-    //      game.say(self.jugadorActual(), self.jugadorActual().indicarSuTurno()) //INDICA EN PANTALLA CUANDO ES EL TURNO DEL JUGADOR ACTUAL
-    // }
+//-------------------------------------
+//REPRODUCTOR
+//-------------------------------------
 
-    // method validarSiHayJugadoresEnJuego() {
-    //     if(not self.hayJugadoresEnJuego()) {
-    //         self.error("no hay jugadores en juego")
-    //     }
-    // }
+
+object reproductor{
+    var cancionActual = null
+    
+    method reproducirCancion(cancion){
+        cancionActual = game.sound(cancion)
+        cancionActual.shouldLoop(false)
+        cancionActual.volume(0.2)
+        cancionActual.play()
+    }
+
+    method detenerCancion(){
+        cancionActual.stop()
+    }
+
+    method reproducirSonido(sonido){
+        game.sound(sonido).play()
+    }
+}

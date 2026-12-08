@@ -2,28 +2,16 @@ import fondos.*
 import elementos.*
 
 //-------------------------------------
-//ESTADOS DEL TABLERO
+//ESTADOS DEL JUGADOR
 //-------------------------------------
 
-object tableroEligiendo {
-    method puedeElegir() {
-      return true
-    }
-
-    method avanzarEstado(tableroT) {
-      tableroT.estadoEleccion(tableroUsado)
-    }
+object rondaEnProceso {
+  method rondaTerminada() = false
 }
 
-object tableroUsado {
-    method puedeElegir() {
-      return false
-    }
-
-    method avanzarEstado(tableroT) {
-      tableroT.estadoEleccion(tableroEligiendo)
-    }
-} 
+object rondaTerminada {
+  method rondaTerminada() = true
+}
 
 //-------------------------------------
 //ESTADOS DE LA CELDA
@@ -37,10 +25,8 @@ object celdaCerrada {
       return true
     }
 
-    method mostrar(reja) {
-      if(self.tieneReja()){
-        game.addVisual(reja)
-      }
+    method posicionReja(position) {
+      return position
     }
 }
 
@@ -53,10 +39,8 @@ object celdaAbierta {
       return false
     }
 
-    method mostrar(reja) {
-      if(not self.tieneReja()){
-        game.removeVisual(reja)
-      }
+    method posicionReja(position) {
+      return position.up(1)
     }
 }
 
@@ -85,6 +69,7 @@ object dadoUsado {
 //-------------------------------------
 
 class EstadoJuego {
+    const property cancion = "inicio2.mp3"
     method visuales() = []
     method limpiarVisuales() {self.visuales().forEach({v => game.removeVisual(v)})}
     method mostrarVisuales() {self.visuales().forEach({v => game.addVisual(v)})}
@@ -140,7 +125,6 @@ object seleccionJugadores inherits EstadoJuego {
       juego.marcadorMenu().limpiar()
       juego.iniciarSeleccionAvatar()
       juego.avanzarEstado(seleccionAvatares)
-      juego.marcadorMenu().mostrar(juego.jugadorEligiendo())
    }
 
     method cantidadDeJugadoresAJugar(cantJugadores) = if (cantJugadores < 4) cantJugadores + 1 else cantJugadores
@@ -170,8 +154,6 @@ object seleccionAvatares inherits EstadoJuego{ //COMPLETAR
       if(juego.todosEligieronAvatar()){
         juego.avanzarEstado(seleccionPuntaje)
         juego.marcadorMenu().mostrar(juego.puntajeLimiteSeleccionado())
-      } else {
-        juego.marcadorMenu().mostrar(juego.jugadorEligiendo())
       }
     }
 
@@ -255,7 +237,7 @@ object finPartida inherits EstadoJuego {
       game.clear()
       juego.avanzarEstado(self)
       juego.marcadorGanador().mostrar(ganadorVisual.ganador().numero())
-      //game.schedule(5000, {game.stop()})
+      game.schedule(5000, {game.start()})
     }
 
     override method presionar2(juego) {} //no hace nada

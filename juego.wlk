@@ -10,6 +10,7 @@ import config.*
 object elPreso {
     var property estado = inicio // "INICIO", "SELECCION_JUGADORES", "SELECCION_AVATARES", "SELECCION_PUNTAJE", "JUGANDO"
     var ronda = null
+    const reproductorMusica = reproductor
 
     const property jugadores = []
     var participantesRonda = []
@@ -22,18 +23,19 @@ object elPreso {
     var puntajeLimiteSeleccionado = 50
     const puntajesDisponibles = [50, 100, 150]
     var indicePuntaje = 0
-    const property marcadorMenu = new Marcador(x = 9, y = 7)
-    const property marcadorGanador = new Marcador(x = 8, y = 3)
+    const property marcadorMenu = new Marcador(x = 6, y = 8)
+    const property marcadorGanador = new Marcador(x = 9, y = 6)
     
-    method posicionesTableros() = [game.at(1,3), game.at(1,5), game.at(1,7), game.at(1,9)]
+    method posicionesTableros() = [game.at(1,3), game.at(1,6), game.at(1,9), game.at(1,12)]
 
-    method posicionesJugadores() = [game.at(10, 3), game.at(10, 5), game.at(10, 7), game.at(10, 9)]
+    method posicionesJugadores() = [game.at(10, 3), game.at(10, 6), game.at(10, 9), game.at(10, 12)]
 
 
     method empezarJuego() {
       configuracion.configEscenario()
       configuracion.configControles()
       game.addVisual(pantallaInicioVisual)
+      reproductorMusica.reproducirCancion(estado.cancion())
       game.start()
     }
 
@@ -132,6 +134,7 @@ object elPreso {
     }
 
     method comenzarPartidaRealV2() {
+        // reproductorMusica.detenerCancion()
         marcadorMenu.limpiar()
         self.crearJugadores()
         self.mostrarJugadores()
@@ -158,7 +161,7 @@ object elPreso {
     method mostrarJugadores() {
     jugadores.forEach({j =>
         game.addVisual(j)  // Muestra el sprite del jugador
-        j.tablero().mostrar()
+        j.mostrarTablero()
         j.mostrarPuntaje()
         game.addVisual(j.selector()) // Muestra su puntaje abajo
         })
@@ -223,12 +226,10 @@ object elPreso {
     }
 
     method moverDerecha() {
-        //selector.moverDerecha()
         estado.presionarDerecha(self)
     }
 
     method moverIzquierda() {
-        //selector.moverIzquierda()
         estado.presionarIzquierda(self)
     }
 
@@ -254,7 +255,7 @@ object elPreso {
 
 
     method elegirCelda() {
-        ronda.elegirCelda(self.selectorActual())
+        ronda.elegirCelda(self.selectorActual().numeroSeleccionado())
     }
 
 

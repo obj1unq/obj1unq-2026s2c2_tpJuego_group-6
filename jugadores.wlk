@@ -1,5 +1,6 @@
 import wollok.game.*
 import elementos.*
+import estados.*
 
 class Jugador {
   var puntaje = 0
@@ -11,6 +12,8 @@ class Jugador {
   const marcador
   var property avatar
   const selector
+
+  method mostrarTablero() = tablero.mostrar()
 
   method terminoRonda() {
     estadoRonda = rondaEnProceso
@@ -64,13 +67,8 @@ class Jugador {
     if (tablero.cadaCeldaEstaCerrada()) {
         self.restar10()
     }
-    tablero.deshabilitarJugada()
     dados.habilitarJugadaDado()
     estadoRonda = rondaTerminada
-  }
-
-  method habilitarJugadaTablero() {
-    tablero.habilitarJugada()
   }
 
   method yaNoHayJugadasEnTablero() = tablero.yaNoHayJugadas()
@@ -81,18 +79,7 @@ class Jugador {
 
   method cancelarJugadaDeTablero() {
     tablero.cancelarSeleccion()
-    tablero.habilitarJugada()
   }
-
-  
-}
-
-object rondaEnProceso { //capaz el nombre no es tan feliz para el estado del jugador
-  method rondaTerminada() = false
-}
-
-object rondaTerminada { //capaz el nombre no es tan feliz para el estado del jugador
-  method rondaTerminada() = true
 }
 
 
