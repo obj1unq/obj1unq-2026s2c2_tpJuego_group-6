@@ -36,7 +36,7 @@ class BordeCelda {
 class Reja {
     var property position 
 
-    method image() = "reja-cerrada.png"
+    method image() = "reja-cerrada3.png"
 }
 
 class Dado {
@@ -268,7 +268,7 @@ object reproductor{
     method reproducirCancion(cancion){
         cancionActual = game.sound(cancion)
         cancionActual.shouldLoop(false)
-        cancionActual.volume(0.5)
+        cancionActual.volume(0.2)
         cancionActual.play()
     }
 

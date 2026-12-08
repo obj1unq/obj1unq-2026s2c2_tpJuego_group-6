@@ -35,7 +35,7 @@ object elPreso {
       configuracion.configEscenario()
       configuracion.configControles()
       game.addVisual(pantallaInicioVisual)
-      reproductorMusica.reproducirCancion("inicio.mp3")
+      reproductorMusica.reproducirCancion(estado.cancion())
       game.start()
     }
 
@@ -134,7 +134,7 @@ object elPreso {
     }
 
     method comenzarPartidaRealV2() {
-        reproductorMusica.detenerCancion()
+        // reproductorMusica.detenerCancion()
         marcadorMenu.limpiar()
         self.crearJugadores()
         self.mostrarJugadores()
