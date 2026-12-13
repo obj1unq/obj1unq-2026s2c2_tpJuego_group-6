@@ -57,3 +57,7 @@ object avisoTirarDados {
   var property position = game.at(5,1)
   method image() = "probando.png" 
 }
+object avisoOvertime{
+    var property position = game.at(5,6)
+    method text() = "Overtime!!!"
+}

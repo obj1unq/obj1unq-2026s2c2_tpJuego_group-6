@@ -242,4 +242,18 @@ object finPartida inherits EstadoJuego {
 
     override method presionar2(juego) {} //no hace nada
 }
+object partidaRegular {
+    method terminarRonda(juego) {
+        juego.resolverRonda()
+    }
 
+    method ganador(juego) = juego.jugadoresActivos().first()
+}
+
+object overtime {
+    method terminarRonda(juego) {
+        juego.terminarPartida()
+    }
+
+    method ganador(juego) = juego.participantesRonda().min({ j => j.puntaje() })
+}
