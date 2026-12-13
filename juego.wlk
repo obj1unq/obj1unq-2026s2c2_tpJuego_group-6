@@ -194,7 +194,8 @@ object elPreso {
 }
 
     method empezarOvertime(){
-        self.reproduciCancionActual("overTime.mp3")
+        reproductorMusica.detenerCancion()
+        reproductorMusica.reproducirCancion("overTime.mp3")
         tipoPartida = overtime
         participantesRonda = ronda.participantes()
         participantesRonda.forEach({jugador=> jugador.reiniciarPuntaje()})
@@ -211,15 +212,10 @@ object elPreso {
     }
 
     method terminarPartida() {
-        self.reproduciCancionActual("youwin.mp3")
+        reproductorMusica.reproducirSonido("youwin.mp3")
         ganadorVisual.ganador(self.mostrarGanador()) 
         finPartida.siguienteEstado(self)
     }
-
-    method reproduciCancionActual(cancion) {
-        reproductorMusica.detenerCancion()
-        reproductorMusica.reproducirCancion(cancion)
-    } 
 
     method mostrarGanador() {
       return tipoPartida.ganador(self)
