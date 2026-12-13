@@ -5,7 +5,7 @@ class Fondo {
     method image()
 }
 object pantallaInicioVisual inherits Fondo{
-    override method image() = "fondoInicio.png"
+    override method image() = "inicio3.png"
 }
 
 object menuJugadoresVisual inherits Fondo {
@@ -29,7 +29,7 @@ object tutorialDeTeclas inherits Fondo {
 }
 
 object fondoFinPartida inherits Fondo {
-    override method image() = "fondoGanador3.png"
+    override method image() = "fondoGanador4.png"
 }
 
 object indicadorTurno {
@@ -58,6 +58,6 @@ object avisoTirarDados {
   method image() = "probando.png" 
 }
 object avisoOvertime{
-    var property position = game.at(5,6)
-    method text() = "Overtime!!!"
+    var property position = game.at(0,0)
+    method image() = "muertesubita.png"
 }

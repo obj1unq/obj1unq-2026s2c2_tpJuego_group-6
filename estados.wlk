@@ -69,7 +69,6 @@ object dadoUsado {
 //-------------------------------------
 
 class EstadoJuego {
-    const property cancion = "inicio2.mp3"
     method visuales() = []
     method limpiarVisuales() {self.visuales().forEach({v => game.removeVisual(v)})}
     method mostrarVisuales() {self.visuales().forEach({v => game.addVisual(v)})}
@@ -237,7 +236,7 @@ object finPartida inherits EstadoJuego {
       game.clear()
       juego.avanzarEstado(self)
       juego.marcadorGanador().mostrar(ganadorVisual.ganador().numero())
-      game.schedule(5000, {game.start()})
+      game.schedule(5000, {game.stop()})
     }
 
     override method presionar2(juego) {} //no hace nada

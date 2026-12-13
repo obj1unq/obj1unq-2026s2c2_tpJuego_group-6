@@ -22,7 +22,7 @@ object elPreso {
 
     var cantidadJugadoresSeleccionada = 2
     var puntajeLimiteSeleccionado = 50
-    const puntajesDisponibles = [10, 50, 100, 150]
+    const puntajesDisponibles = [50, 100, 150]
     var indicePuntaje = 0
     const property marcadorMenu = new Marcador(x = 6, y = 8)
     const property marcadorGanador = new Marcador(x = 9, y = 6)
@@ -38,7 +38,7 @@ object elPreso {
       configuracion.configEscenario()
       configuracion.configControles()
       game.addVisual(pantallaInicioVisual)
-      reproductorMusica.reproducirCancion(estado.cancion())
+      reproductorMusica.reproducirCancion("inicio2.mp3")
       game.start()
     }
 
@@ -138,7 +138,6 @@ object elPreso {
     }
 
     method comenzarPartidaRealV2() {
-        // reproductorMusica.detenerCancion()
         marcadorMenu.limpiar()
         self.crearJugadores()
         self.mostrarJugadores()
@@ -177,11 +176,6 @@ object elPreso {
 
     method jugadorActual() = ronda.jugadorActual()
 
-    method reacomodarSelector() {
-        jugadores.forEach({j => j.selector().reiniciarN()})
-    }
-
-
     method jugadoresActivos() = ronda.jugadoresActivos()
 
     method resolverRonda() {
@@ -200,25 +194,32 @@ object elPreso {
 }
 
     method empezarOvertime(){
+        self.reproduciCancionActual("overTime.mp3")
         tipoPartida = overtime
         participantesRonda = ronda.participantes()
         participantesRonda.forEach({jugador=> jugador.reiniciarPuntaje()})
         self.empezarRonda(participantesRonda)
         game.addVisual(avisoOvertime)
-        game.schedule(2500, {game.removeVisual(avisoOvertime)})
+        game.schedule(3000, {game.removeVisual(avisoOvertime)})
     }
 
     method empezarRonda(participantes) {
         self.tableros().forEach({ tablero => tablero.reiniciarCelda() })
         ronda = new Ronda(participantes = participantes)
         jugadores.forEach({ jugador => jugador.terminoRonda() })
-        self.reacomodarSelector()
+        jugadores.forEach({j => j.selector().reiniciarNumeroSelector()})
     }
 
     method terminarPartida() {
+        self.reproduciCancionActual("youwin.mp3")
         ganadorVisual.ganador(self.mostrarGanador()) 
         finPartida.siguienteEstado(self)
     }
+
+    method reproduciCancionActual(cancion) {
+        reproductorMusica.detenerCancion()
+        reproductorMusica.reproducirCancion(cancion)
+    } 
 
     method mostrarGanador() {
       return tipoPartida.ganador(self)

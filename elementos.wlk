@@ -106,7 +106,7 @@ class Selector {
 
     method numeroSeleccionado() = numero
 
-    method reiniciarN() {
+    method reiniciarNumeroSelector() {
       numero = 1
     }
 
@@ -226,11 +226,11 @@ class Ronda {
 object esperandoTirada {
     method tirarDados(ronda) {
         const jugador = ronda.jugadorActual()
-        dados.tirar()
-        // jugador.habilitarJugadaTablero() 
+        dados.tirar() 
         if(jugador.tieneJugadaEnTablero()) {
             ronda.fase(eligiendoJugada)
         } else {
+            game.say(jugador, "Oh no, perdi el turno :(")
             jugador.terminarParticipacion()
             ronda.pasarTurno()
         }
@@ -262,17 +262,12 @@ object eligiendoJugada {
     method tirarDados(ronda) {} 
 }
 
-//-------------------------------------
-//REPRODUCTOR
-//-------------------------------------
-
-
 object reproductor{
     var cancionActual = null
     
     method reproducirCancion(cancion){
         cancionActual = game.sound(cancion)
-        cancionActual.shouldLoop(false)
+        cancionActual.shouldLoop(true)
         cancionActual.volume(0.2)
         cancionActual.play()
     }

@@ -34,7 +34,7 @@ class Jugador {
     puntaje = puntaje + puntos
     self.mostrarPuntaje()
   }
-  
+
   method restar10() {
     puntaje = (puntaje - 10).max(0)
     self.mostrarPuntaje()
@@ -51,7 +51,7 @@ class Jugador {
   method tablero() = tablero
 
   method indicarSuTurno() {
-    return "Es tu turno jugador nro " + numero + ", toca G Para tirar los dados"
+    return "Es tu turno jugador nro " + numero + ", tira los dados!"
   }
 
   method tieneJugadaEnTablero() {
@@ -69,6 +69,11 @@ class Jugador {
     }
     dados.habilitarJugadaDado()
     estadoRonda = rondaTerminada
+    self.evaluarSiEstaEliminado()
+  }
+
+  method evaluarSiEstaEliminado() {
+    if(self.estaEliminado()) game.say(self, "Oh no, me eliminaron de la partida :(")
   }
 
   method yaNoHayJugadasEnTablero() = tablero.yaNoHayJugadas()
