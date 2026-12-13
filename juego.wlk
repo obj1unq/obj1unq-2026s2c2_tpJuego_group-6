@@ -11,6 +11,7 @@ object elPreso {
     var property estado = inicio // "INICIO", "SELECCION_JUGADORES", "SELECCION_AVATARES", "SELECCION_PUNTAJE", "JUGANDO"
     var ronda = null
     const reproductorMusica = reproductor
+    var tipoPartida = partidaRegular
 
     const property jugadores = []
     var participantesRonda = []
@@ -21,7 +22,7 @@ object elPreso {
 
     var cantidadJugadoresSeleccionada = 2
     var puntajeLimiteSeleccionado = 50
-    const puntajesDisponibles = [50, 100, 150]
+    const puntajesDisponibles = [10, 50, 100, 150]
     var indicePuntaje = 0
     const property marcadorMenu = new Marcador(x = 6, y = 8)
     const property marcadorGanador = new Marcador(x = 9, y = 6)
@@ -29,6 +30,8 @@ object elPreso {
     method posicionesTableros() = [game.at(1,3), game.at(1,6), game.at(1,9), game.at(1,12)]
 
     method posicionesJugadores() = [game.at(10, 3), game.at(10, 6), game.at(10, 9), game.at(10, 12)]
+
+    method participantesRonda() = ronda.participantes()
 
 
     method empezarJuego() {
@@ -108,7 +111,8 @@ object elPreso {
       cantidadJugadoresSeleccionada = 2
       indicePuntaje = 0
       puntajeLimiteSeleccionado = 50
-      dados.estadoDado(dadoDisponible) //habilito de nuevo el dado      
+      dados.estadoDado(dadoDisponible) //habilito de nuevo el dado  
+      tipoPartida = partidaRegular    
     }
 
     method incrementarJugadores() {
@@ -180,7 +184,7 @@ object elPreso {
 
     method jugadoresActivos() = ronda.jugadoresActivos()
 
-    method terminarRonda() {
+    method resolverRonda() {
         const restantes = self.jugadoresActivos()
         if (restantes.size() == 1) {
             self.terminarPartida()
@@ -189,12 +193,19 @@ object elPreso {
             }else {
             self.empezarRonda(restantes)
         }
+        
     }
+    method terminarRonda() {
+         tipoPartida.terminarRonda(self)
+}
 
     method empezarOvertime(){
+        tipoPartida = overtime
         participantesRonda = ronda.participantes()
         participantesRonda.forEach({jugador=> jugador.reiniciarPuntaje()})
         self.empezarRonda(participantesRonda)
+        game.addVisual(avisoOvertime)
+        game.schedule(2500, {game.removeVisual(avisoOvertime)})
     }
 
     method empezarRonda(participantes) {
@@ -210,11 +221,7 @@ object elPreso {
     }
 
     method mostrarGanador() {
-      return if (self.jugadoresActivos().isEmpty()) {
-        jugadores.min({j => j.puntaje()})
-      } else {
-        self.jugadoresActivos().first()
-      }
+      return tipoPartida.ganador(self)
     }
 
     method presionar1() {
