@@ -2,13 +2,13 @@
 
 ## Equipo de desarrollo
 
-- Alguien
-- Persona
-- etc.
+- Chavez Gaston 
+- Villar Nicolas
+- Rios Martin
 
 ## Capturas
 
-![alt text](image.png)
+![alt text](inicio3.png)
 
 ## Reglas de Juego / Instrucciones
 
@@ -17,8 +17,6 @@ OBJETIVO
     · Evitar que se escapen los presos cerrando la mayor cantidad posible de "celdas".
 
 EL JUEGO
-
-    Los jugadores arrojarán los dados, el que más puntos obtenga iniciará la partida.  # (definir si esto se va a hacer así o por orden)
 
         #· El jugador que inicia la partida ubicará el casillero plástico cerca suyo para poder cerrar
         #las celdas con facilidad pero a la vista de todos.          
@@ -41,17 +39,35 @@ EJEMPLO:
     · Los valores de las celdas que no se han podido cerrar son considerados los presos
     evadidos y serán anotados por el jugador que corresponda. En caso de haber cerrado
     todas sus celdas en el turno podrá restar 10 puntos de su anotación si es que la hubiera.
-    Los jugadores que lleguen a 100 puntos o más saldrán del juego.
+    Los jugadores que lleguen a 50, 100 o 150 puntos segun el limite de puntos seleccionados, saldrán del juego.
 
     · El juego termina cuando queda un solo jugador al final de una ronda y éste será el
     ganador.
 
     En caso de que en la ronda final todos los jugadores que han llegado a ésta obtengan
-    100 puntos o más será ganador el de más bajo puntaje. Si hubiera un empate, estos
+    50,100 o 150 puntos o más , iniciara "Muerte Subita", va a consistir de una sola ronda en donde ganara el
+    jugador que haya obtenido menor puntaje ( aquel al que se le escapen menos presos.)
+
+    será ganador el de más bajo puntaje. Si hubiera un empate, estos
     jugadores disputarán una ronda y será ganador aquel al que se le escapen menos
     presos.
 
 INSTRUCCIONES:
+
+    · [⏎] Enter Confirmar la jugada
+    · [⌦] Delete para cancelar la jugada
+    · ← ↑ ↓ → Moverse en el tablero y seleccionar personaje, cantidad de puntos, etc
+    · [␣] Espacio para cerrar las celdas
+    · [G] Tecla G para tirar los dados
+    · [1] Tecla 1 para ir al menu de instrucciones
+    · [2] Tecla 2 Para ir al menu
+
+IMPORTANTE:
+    · cuando hayas seleccionado celdas incorrectas, debes
+    cancelar la jugada para seleccionar las celdas correspondientes
+
+    · Cuando a un jugador le haya tocado una suma de los dados que no se puede representar en su tablero,
+    el turno pasara automaticamente al siguiente jugador.    
     
 
 ## Otros
@@ -59,30 +75,3 @@ INSTRUCCIONES:
 - Curso/Facultad
 - Versión de wollok
 - Una vez terminado, no tenemos problemas en que el repositorio sea público / queremos manternerlo privado
-
-
-
-
-## Anotaciones (borrar antes de entregar - no es parte del tp en sí)
-## Cosas a resolver (para primer entrega)
-    - Agregar el segundo dado.
-    - Corregir logica del dado para saber que número es el que salio
-    - Sumar y guardar los dados que salieron para poder compararlos.
-    - Crear un turno, por cada turno el jugador puede seleccionar hasta
-        2 casilleros.
-    - Una vez lanzados los dados, no se pueden volver a lanzar 
-    - Al presionar la tecla [P] (por ejemplo), se confirma si la seleccion
-        del jugador corresponde a la suma de los dados. En caso de que esto
-        sea así, se muestra en pantalla y se continúa el siguiente turno.
-    - Ver como mostrar los puntajes de cada jugador. -importante-
-    
-
-
-    Cosas a futuro:
-        - Crear los otros jugadores.
-        - Crear sistema de turnos entre jugadores, no solo los turnos entre 
-            tiradas de dados.
-        - Crear menú de seleccion de:
-            * Cantidad de jugadores.
-            * Puntaje máximo para perder.
-
