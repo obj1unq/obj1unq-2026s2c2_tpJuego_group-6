@@ -8,7 +8,7 @@
 
 ## Capturas
 
-![Menu](capturas/inicio3.png)
+![Menu](capturas/inicio.png)
 
 ![Enjuego](capturas/enjuego.png)
 
