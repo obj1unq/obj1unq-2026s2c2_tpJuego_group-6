@@ -8,8 +8,9 @@
 
 ## Capturas
 
-![menu](capturas/inicio3.png)
-![en juego](capturas/enjuego.png)
+![Menu](capturas/inicio3.png)
+
+![Enjuego](capturas/enjuego.png)
 
 ## Reglas de Juego / Instrucciones
 
