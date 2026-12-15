@@ -63,6 +63,7 @@ INSTRUCCIONES:
     · [2] Tecla 2 Para ir al menu
 
 IMPORTANTE:
+    
     · cuando hayas seleccionado celdas incorrectas, debes
     cancelar la jugada para seleccionar las celdas correspondientes
 
